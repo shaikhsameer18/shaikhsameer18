@@ -274,52 +274,6 @@ def kitcard(t, k):
     return s
 
 
-PLAT = [
-    ("GRC Platform", "Tracks SEBI CSCRF controls, risk plans and vendor reviews in one place", "gold"),
-    ("CTEM Platform", "Finds exposures, ranks them and follows each one to a fix", "red"),
-    ("Network Monitoring", "Watches uptime and device health, and raises firewall alerts", "green"),
-]
-
-
-def platforms(t, m):
-    s = SVG(*((400, 648) if m else (860, 268)), t, "Platforms built at Zoffec Infotech. " + " ".join(f"{n}: {d}." for n, d, _ in PLAT))
-    s.frame(crop=False)
-    c = s.c
-    for i, (n, d, col) in enumerate(PLAT):
-        x, y, w = (18, 18 + i * 208, 364) if m else (18 + i * 280, 18, 264)
-        h = 196 if m else 232
-        s.rect(x, y, w, h, "panel", "line", 10)
-        vy, vh = y + 12, 92 if m else 110
-        s.add(f'<rect x="{x + 12}" y="{vy}" width="{w - 24}" height="{vh}" rx="7" fill="{c["soft"]}"/>')
-        mx, my = x + w / 2, vy + vh / 2
-        if i == 0:
-            for r in range(3):
-                ry = vy + vh * (r + .5) / 3
-                s.add(f'<rect x="{mx - 92}" y="{ry - 9:.1f}" width="18" height="18" rx="4" stroke="{c[col]}" stroke-width="1.5"/>'
-                      f'<path class="ck" pathLength="1" style="animation-delay:{r * .7}s" d="M{mx - 88} {ry:.1f}l4 4 7-8" stroke="{c["green"]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
-                      f'<rect x="{mx - 62}" y="{ry - 4:.1f}" width="154" height="8" rx="4" fill="{c["line"]}"/>'
-                      f'<rect class="fl" style="animation-delay:{r * .7}s;transform-origin:{mx - 62}px 0" x="{mx - 62}" y="{ry - 4:.1f}" width="{(150, 112, 136)[r]}" height="8" rx="4" fill="{c[col]}"/>')
-        elif i == 1:
-            for r in (16, 30, 44):
-                s.add(f'<circle cx="{mx}" cy="{my}" r="{r}" stroke="{c["line"]}" stroke-width="1.5"/>')
-            s.add(f'<path class="rd" style="transform-origin:{mx}px {my}px" d="M{mx} {my}V{my - 44}A44 44 0 0 1 {mx + 38} {my - 22}Z" fill="{c[col]}" fill-opacity=".35"/>')
-            for j, (dx, dy, k) in enumerate(((20, -26, "red"), (-30, -8, "orange"), (12, 28, "gold"), (-14, 16, "green"))):
-                s.add(f'<circle class="bl" style="animation-delay:{j * .9}s" cx="{mx + dx}" cy="{my + dy}" r="5" fill="{c[k]}"/>')
-        else:
-            a, b = x + 24, x + w - 24
-            p = f"M{a} {my}H{mx - 60}l9-14 10 28 13-52 14 66 11-40 8 12H{mx + 40}l8-10 9 10H{b}"
-            s.add(f'<path d="{p}" stroke="{c["line"]}" stroke-width="2"/><path class="ecg" pathLength="1" d="{p}" stroke="{c[col]}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>')
-        ty = vy + vh + 28
-        s.text(x + 16, ty, n, 18, "text", "b")
-        for j, ln in enumerate(wrap(d, 13.5, w - 32)):
-            s.text(x + 16, ty + 24 + j * 19, ln, 13.5, "mute")
-    s.css.append(".ck{stroke-dasharray:1;animation:ck 5s ease-in-out infinite both}@keyframes ck{0%,8%{stroke-dashoffset:1}20%,92%{stroke-dashoffset:0}100%{stroke-dashoffset:1}}"
-                 ".fl{animation:fl 5s ease-in-out infinite both}@keyframes fl{0%{transform:scaleX(.3)}20%,92%{transform:none}100%{transform:scaleX(.3)}}"
-                 ".rd{animation:rd 4s linear infinite}@keyframes rd{to{transform:rotate(360deg)}}.bl{animation:bl 3.6s infinite}@keyframes bl{50%{opacity:.25}}"
-                 ".ecg{stroke-dasharray:1;animation:ecg 4s ease-in-out infinite both}@keyframes ecg{0%{stroke-dashoffset:1}55%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}")
-    return s
-
-
 def path(t, m):
     title = "Career path. " + " ".join(f"{y}: {a}, {b}." for _, y, a, b in PATH)
     n = len(PATH)
@@ -449,7 +403,7 @@ if __name__ == "__main__":
         f.unlink()
     put = lambda n, s: (OUT / f"{n}.svg").write_text(s.out(), encoding="utf-8")
     for t in ("dark", "light"):
-        for name, fn in dict(hero=hero, work=work, risk=risk, platforms=platforms, path=path, tools=tools, cta=cta).items():
+        for name, fn in dict(hero=hero, work=work, risk=risk, path=path, tools=tools, cta=cta).items():
             for m in (False, True):
                 put(f"{name}{'-mobile' if m else ''}-{t}", fn(t, m))
         for k in KITS: put(f"kit-{k[0]}-{t}", kitcard(t, k))

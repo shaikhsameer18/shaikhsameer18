@@ -53,19 +53,6 @@ Practice work you can open and check. Both kits cover a fictional payments compa
 </a>
 </p>
 
-## Platforms I built at Zoffec Infotech
-
-<p>
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/platforms-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/platforms-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/platforms-dark.svg">
-  <img alt="GRC Platform tracks SEBI CSCRF controls, risk plans and vendor reviews. CTEM Platform finds, ranks and follows exposures to a fix. Network Monitoring watches uptime and device health and raises firewall alerts." src="assets/platforms-light.svg" width="100%">
-</picture>
-</p>
-
-The code is private. Happy to talk through my role in an interview.
-
 ## My path
 
 <p>
