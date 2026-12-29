@@ -113,7 +113,7 @@ def draw_game(s):
             "firewall": "**The firewall held.** Click any column to try again.", "draws": "**It's a draw.** Click any column to start again."}[s["over"]]
     sc = s["score"]
     out = f"{head}\n\n" + "<p>\n" + "<br>\n".join(rows) + "\n</p>\n\n"
-    out += f"❌ Visitors **{sc['visitors']}** · 🛡️ Firewall **{sc['firewall']}** · Draws **{sc['draws']}** · Players **{len(s['players'])}**\n"
+    out += f"Visitors **{sc['visitors']}** · Firewall **{sc['firewall']}** · Draws **{sc['draws']}** · Players **{len(s['players'])}**\n"
     who = [f"[{u}](https://github.com/{u}) played {c}" for u, c in s["last"] if u]
     if who:
         out += "\n**Last moves:** " + " · ".join(who) + "\n"

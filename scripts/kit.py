@@ -1,94 +1,80 @@
-"""Tiny SVG kit, standard library only. Text is drawn as outlines, so all eleven fonts work everywhere."""
+"""Tiny SVG kit, standard library only. Two fonts, drawn as outlines so they look the same everywhere:
+b = Hanken Grotesk ExtraBold for headlines, s = Newsreader Light for the line underneath."""
 import json
+import math
 import pathlib
+import re
 
 HERE = pathlib.Path(__file__).parent
 GLYPHS = json.loads((HERE / "glyphs.json").read_text(encoding="utf-8"))
 ICONS = json.loads((HERE / "icons.json").read_text(encoding="utf-8"))
-RED, YEL, BLU, GRN, PNK = SPRINKLE = ["#ff3b30", "#ffcc00", "#2f7bff", "#00c26e", "#ff5fa8"]
+PALETTE = {
+    "light": dict(ink="#16191f", dim="#57606c", line="#d5dae1", panel="#f4f6f8", blue="#2f6690", sage="#3a7760", clay="#a4553e", gold="#86661c"),
+    "dark": dict(ink="#eceff4", dim="#a0a9b6", line="#2d343e", panel="#141a22", blue="#86b6dc", sage="#8cc4ab", clay="#dfa18c", gold="#d3b873"),
+}
 
 
 class SVG:
-    def __init__(self, w, h, theme, title, r=0, clear=False):
-        self.clear = clear
-        self.w, self.h, self.title, self.r = w, h, title, r
-        self.bg, self.ink = ("#000", "#fff") if theme == "dark" else ("#fff", "#000")
-        self.dim = "#a6a6a6" if theme == "dark" else "#555"
-        self.body, self.css, self.used, self.n = [], [], {}, 0
+    def __init__(self, w, h, theme, title):
+        self.w, self.h, self.title, self.c = w, h, title, PALETTE[theme]
+        self.body, self.css, self.used = [], [], {}
 
     def add(self, s):
         self.body.append(s)
 
-    def uid(self):
-        self.n += 1
-        return f"i{self.n}"
-
     @staticmethod
-    def width(s, size, font="g"):
+    def width(s, size, font="s"):
         return sum(GLYPHS[font][ch][0] for ch in s) * size / 1000
 
-    def ref(self, font, ch):
-        return self.used.setdefault((font, ch), f"{font}{ord(ch):x}")
-
-    def run(self, x, y, s, size, fill, font="g", anchor="start"):
-        """Text as a string, so it can be reused inside clips."""
+    def text(self, x, y, s, size, fill="ink", font="s", anchor="start", cls=""):
         x -= {"start": 0, "middle": .5, "end": 1}[anchor] * self.width(s, size, font)
         out, pen = [], 0
         for ch in s:
             if GLYPHS[font][ch][1]:
-                out.append(f'<use href="#{self.ref(font, ch)}" x="{pen}"/>')
+                out.append(f'<use href="#{self.used.setdefault((font, ch), f"{font}{ord(ch):x}")}" x="{pen}"/>')
             pen += GLYPHS[font][ch][0]
-        return f'<g fill="{fill}" transform="translate({x:.1f} {y:.1f}) scale({size / 1000:g})">{"".join(out)}</g>'
+        c = f' class="{cls}"' if cls else ""
+        self.add(f'<g{c} fill="{self.c.get(fill, fill)}" transform="translate({x:.1f} {y:.1f}) scale({size / 1000:g})">{"".join(out)}</g>')
+        return x + pen * size / 1000
 
-    def text(self, x, y, s, size=16, fill=None, font="g", anchor="start"):
-        self.add(self.run(x, y, s, size, fill or self.ink, font, anchor))
-        return x + self.width(s, size, font)
-
-    def mixed(self, x, y, parts):
-        """[(text, size, font, colour)] on one baseline."""
-        for s, size, font, fill in parts:
-            x = self.text(x, y, s, size, fill, font)
+    def duo(self, x, y, s, size, colour):
+        """Bold headline in two tones. The part in [brackets] gets the colour: "Beat my [fire]wall"."""
+        for i, part in enumerate(re.split(r"[\[\]]", s)):
+            x = self.text(x, y, part, size, colour if i % 2 else "ink", "b")
         return x
-
-    def fit(self, font, ch, x, y, w, h, fill):
-        """One letter, scaled to fill a box."""
-        _, _, x0, y0, x1, y1 = GLYPHS[font][ch]
-        k = min(w / (x1 - x0), h / (y1 - y0))
-        tx, ty = x + (w - (x1 - x0) * k) / 2 - x0 * k, y + (h - (y1 - y0) * k) / 2 - y0 * k
-        return f'<use href="#{self.ref(font, ch)}" fill="{fill}" transform="translate({tx:.1f} {ty:.1f}) scale({k:.4f})"/>'
-
-    def clip(self, shape, inner):
-        i = self.uid()
-        self.add(f'<clipPath id="{i}">{shape}</clipPath><g clip-path="url(#{i})">{inner}</g>')
-
-    def sprinkle(self, x, y, i, k=1.0):
-        c, a = SPRINKLE[i % 5], (i * 47) % 180
-        shape = (f'<rect x="-9" y="-2.500" width="18" height="5" rx="2.500" fill="{c}"/>', f'<circle r="4.500" fill="{c}"/>',
-                 f'<path d="M0-7 6.500 5h-13Z" fill="{c}"/>', f'<path d="M-12 0q4-8 8 0t8 0 8 0" stroke="{c}" stroke-width="3.500" stroke-linecap="round"/>',
-                 f'<path d="M-6 0H6M0-6V6" stroke="{c}" stroke-width="4" stroke-linecap="round"/>', f'<circle r="5" stroke="{c}" stroke-width="3"/>')[i % 6]
-        self.add(f'<g transform="translate({x:g} {y:g}) rotate({a}) scale({k})"><g class="sp" style="animation-delay:-{(i * 1.37) % 5:.2f}s">{shape}</g></g>')
-
-    def back(self):
-        return f'<rect width="{self.w}" height="{self.h}" fill="{self.bg}"/>'
 
     def out(self):
         defs = "".join(f'<path id="{gid}" d="{GLYPHS[f][ch][1]}"/>' for (f, ch), gid in self.used.items())
-        css = "".join(self.css) + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
-        if any('class="sp"' in b for b in self.body):
-            css = ".sp{animation:sp 5s ease-in-out infinite}@keyframes sp{0%,100%{transform:none}30%{transform:translateY(-7px) rotate(70deg)}60%{transform:scale(.55) rotate(150deg)}}" + css
+        css = "".join(self.css) + "@media (prefers-reduced-motion:reduce){*{animation:none!important}}" if self.css else ""
         t = self.title.replace("&", "&amp;").replace("<", "&lt;")
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}" fill="none" role="img">'
-                f'<title>{t}</title><style>{css}</style><defs>{defs}</defs><clipPath id="card"><rect width="{self.w}" height="{self.h}" rx="{self.r}"/></clipPath>'
-                f'<g clip-path="url(#card)" style="isolation:isolate">{"" if self.clear else self.back()}{"".join(self.body)}</g></svg>')
+                f'<title>{t}</title>{f"<style>{css}</style>" if css else ""}<defs>{defs}</defs>{"".join(self.body)}</svg>')
 
 
-def wrap(s, size, width, font="g"):
-    lines, cur = [], ""
-    for word in s.split():
-        t = f"{cur} {word}".strip()
-        if cur and SVG.width(t, size, font) > width:
-            lines.append(cur)
-            cur = word
-        else:
-            cur = t
-    return lines + [cur]
+def plain(s):
+    return re.sub(r"[\[\]]", "", s)
+
+
+def wave_ring(s, cx, cy, r, amp, petals, copies, colour, width=.8, alpha=.75, cls=""):
+    """One ring of a guilloche, the fine line pattern on banknotes and certificates: a wavy circle, turned a little at a time."""
+    n = petals * 10
+    pts = [(math.cos(a) * q, math.sin(a) * q) for k in range(n) for a in [2 * math.pi * k / n] for q in [r + amp * math.cos(petals * a)]]
+    d = f"M{pts[0][0]:.1f} {pts[0][1]:.1f}"
+    for i in range(n):  # smooth curve through the points
+        p0, p1, p2, p3 = (pts[(i + j) % n] for j in (-1, 0, 1, 2))
+        d += "C" + " ".join(f"{v:.1f}" for v in (p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6, p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]))
+    gid = f"w{len(s.body)}"
+    turns = "".join(f'<use href="#{gid}" transform="rotate({360 / petals * k / copies:.3f})"/>' for k in range(1, copies))
+    s.add(f'<g transform="translate({cx} {cy})"><g{f" class={chr(34)}{cls}{chr(34)}" if cls else ""} stroke="{s.c.get(colour, colour)}" stroke-width="{width}" stroke-opacity="{alpha}"><path id="{gid}" d="{d}Z"/>{turns}</g></g>')
+
+
+def rosette(s, cx, cy, R, a="blue", b="clay", move=True):
+    """The seal. Rings turn once every few minutes, slow enough to feel still."""
+    f, g = ("ra", "rb") if move else ("", "")
+    n = 9 if R > 100 else 4
+    k = min(1, .55 + R / 400)
+    wave_ring(s, cx, cy, R * .84, R * .15, 18, n, a, .8 * k + .1, .7, f)
+    wave_ring(s, cx, cy, R * .56, R * .125, 12, n, b, .8 * k + .1, .7, g)
+    wave_ring(s, cx, cy, R * .27, R * .14, 8, n - 1, a, .8 * k + .1, .75, f)
+    if move:
+        s.css.append(".ra{animation:r 200s linear infinite}.rb{animation:r 160s linear infinite reverse}@keyframes r{to{transform:rotate(360deg)}}")

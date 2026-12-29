@@ -1,20 +1,21 @@
-"""Draws the repo cards and the contribution blocks from GitHub's API. Run daily by the workflow.
+"""Draws the repo cards and the year of circles from GitHub's API. Run daily by the workflow.
 
     GITHUB_TOKEN=... python3 scripts/live.py <login> <output folder>
 """
 import datetime as dt
 import json
+import math
 import os
 import pathlib
 import sys
 import urllib.request
-from kit import BLU, GRN, ICONS, PNK, RED, SPRINKLE, SVG, YEL
+from kit import ICONS, PALETTE, SVG, plain, rosette
 
-CARDS = [  # repo, title, font, size, colour, icon, description
-    ("shaikhsameer18", "GRC Lab", "abril", 46, GRN, "shield-check", "Security audit kits you can fork and reuse."),
-    ("CodeCollab", "CodeCollab", "mono", 37, BLU, "code", "Code, run and sketch together in one shared room."),
-    ("ImposterGame", "IMPOSTER", "pixel", 29, RED, "device-gamepad-2", "A multiplayer bluffing game. No signup."),
-    ("LotteryVault", "LotteryVault", "anton", 48, YEL, "ticket", "An on-chain lottery. The contract holds the pot."),
+CARDS = [  # repo, title, colour, description
+    ("shaikhsameer18", "[GRC] Lab", "blue", "Security audit kits to fork and reuse."),
+    ("CodeCollab", "[Code]Collab", "sage", "Code, run and sketch in one shared room."),
+    ("ImposterGame", "[Impo]ster", "clay", "A multiplayer bluffing game. No signup."),
+    ("LotteryVault", "[Lot]teryVault", "gold", "A lottery that runs on the blockchain."),
 ]
 QUERY = """query($login:String!){user(login:$login){
  contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}
@@ -34,71 +35,71 @@ def fetch(login):
                 weeks=[[(d["date"], d["contributionCount"]) for d in w["contributionDays"]] for w in cal["weeks"]])
 
 
+def art(s, repo, col):
+    """One quiet line drawing per project."""
+    c, dim = s.c[col], s.c["dim"]
+    if repo == "shaikhsameer18":  # a certificate seal
+        rosette(s, 207, 84, 66, "blue", "blue", False)
+    elif repo == "CodeCollab":  # two people's lines, woven together
+        for who, tone in ((0, c), (1, dim)):
+            for k in range(9):
+                d = "".join(f"{'L' if x else 'M'}{x} {84 + math.sin(x / 415 * math.pi * 3 + who * math.pi) * (46 - k * 4.6):.1f}" for x in range(0, 416, 5))
+                s.add(f'<path d="{d}" stroke="{tone}" stroke-width=".9" stroke-opacity="{.8 - k * .06:.2f}"/>')
+    elif repo == "ImposterGame":  # everyone looks the same, except one
+        for i in range(27):
+            x, y, odd = 63 + i % 9 * 36, 48 + i // 9 * 36, i == 15
+            s.add(f'<circle cx="{x}" cy="{y}" r="10.5" ' + (f'fill="{c}"/>' if odd else f'stroke="{dim}" stroke-opacity=".55"/>'))
+    else:  # a drum of tickets, one drawn
+        for i in range(1, 210):
+            r, a = 4.75 * math.sqrt(i), i * 2.39996
+            win = i == 118
+            s.add(f'<circle cx="{207 + r * math.cos(a) * 1.9:.1f}" cy="{84 + r * math.sin(a):.1f}" r="{6 if win else 1.5}" fill="{c if win else dim}" fill-opacity="{1 if win else .6}"/>')
+
+
 def card(t, spec, info):
-    """Half black, half white. The title changes colour where it crosses the line."""
-    repo, title, font, size, col, ic, desc = spec
+    """Picture on top, name in two tones, one light line of text."""
+    repo, title, col, desc = spec
     own = repo == "shaikhsameer18"
-    lang = "Markdown + Excel" if own else (info.get("primaryLanguage") or {}).get("name", "Code")
+    lang = "Markdown and Excel" if own else (info.get("primaryLanguage") or {}).get("name", "Code")
     stars, forks = info.get("stargazerCount", 0), info.get("forkCount", 0)
-    s = SVG(415, 196, t, f"{title}. {desc} {lang}" + ("" if own else f", {stars} stars, {forks} forks") + ".", 12)
-    s.text(22, 78, title, size, s.ink, font)
-    s.text(22, 116, desc, 15, s.ink, "G")
-    s.add(f'<g style="mix-blend-mode:difference"><path class="sl" d="M236 -10H900V210H176Z" fill="#fff"/></g>')
-    s.css.append(".sl{animation:sl 9s ease-in-out infinite}@keyframes sl{0%,15%,100%{transform:none}50%,65%{transform:translateX(-150px)}}")
-    s.add(f'<rect y="146" width="415" height="50" fill="{col}"/>')
-    x = s.text(22, 177, lang, 17, "#000", "G") + 22
+    s = SVG(415, 300, t, f"{plain(title)}. {desc} {lang}" + ("" if own else f", {stars} stars, {forks} forks") + ".")
+    s.add(f'<clipPath id="k"><rect width="415" height="300" rx="14"/></clipPath><g clip-path="url(#k)"><rect width="415" height="168" fill="{s.c["panel"]}"/>')
+    art(s, repo, col)
+    s.add("</g>")
+    s.duo(24, 212, title, 29, col)
+    s.text(24, 241, desc, 20.5, "dim")
+    x = s.text(24, 275, lang, 17.5, "dim") + 20
     if not own:
         for name, n in (("star", stars), ("git-fork", forks)):
-            s.add(f'<path transform="translate({x:.1f} 161) scale(.83)" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="{ICONS[name]}"/>')
-            x = s.text(x + 25, 177, str(n), 17, "#000", "G") + 16
-    s.add(f'<g transform="translate(372 159)"><path class="ic" d="{ICONS[ic]}" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>')
-    s.css.append(".ic{transform-origin:12px 12px;animation:ic 3s ease-in-out infinite}@keyframes ic{0%,60%,100%{transform:none}70%{transform:rotate(-14deg) scale(1.15)}82%{transform:rotate(12deg) scale(1.15)}}")
-    s.add(f'<rect x="1" y="1" width="413" height="194" rx="11" stroke="{s.ink}" stroke-width="2"/>')
+            if n:
+                s.add(f'<path transform="translate({x:.1f} 261) scale(.68)" stroke="{s.c["dim"]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="{ICONS[name]}"/>')
+                x = s.text(x + 21, 275, str(n), 17.5, "dim") + 14
+    s.add(f'<rect x=".5" y=".5" width="414" height="299" rx="13.5" stroke="{s.c["line"]}"/>')
     return s
 
 
-def blocks(t, m, d):
-    """Every day is a tile. Days with work rise up as blocks, and the busiest get colour."""
-    weeks = d["weeks"][-18:] if m else d["weeks"]
-    hw, hh = (15, 7) if m else (13.2, 5.6)
-    W = 400 if m else 860
-    H = 400 if m else 470
-    s = SVG(W, H, t, f"{d['total']} contributions in the last year. Every day is a tile, and busy days rise up as blocks.", 18)
-    ox, oy = (hw * 7 + 14, H - (len(weeks) + 7) * hh - 26)
-    top = max(c for w in weeks for _, c in w) or 1
-    dark = t == "dark"
-    flat, left, right, cap = ("#0d0d0d", "#8c8c8c", "#4a4a4a", "#ffffff") if dark else ("#ffffff", "#6b6b6b", "#a8a8a8", "#000000")
-    edge = "#3d3d3d" if dark else "#c4c4c4"
-    rank, k = 0, 0
-    order = sorted(((c, w, q) for w, days in enumerate(weeks) for q, (_, c) in enumerate(days) if c), reverse=True)
-    colour = {(w, q): SPRINKLE[i % 5] for i, (_, w, q) in enumerate(order[:14 if not m else 8])}
-    for w, days in enumerate(weeks):
-        shift = 7 - len(days) if w == 0 else 0
-        for q, (_, c) in enumerate(days):
-            q += shift
-            x, y = ox + (w - q) * hw, oy + (w + q) * hh
-            if not c:
-                s.add(f'<path d="M{x:.1f} {y:.1f}l{hw} {hh} {-hw} {hh} {-hw} {-hh}Z" fill="{flat}" stroke="{edge}" stroke-width=".8"/>')
-                continue
-            h = 12 + (c / top) ** .6 * (96 if not m else 80)
-            tone = colour.get((w, q - shift), cap)
-            s.add(f'<g class="bl" style="animation-delay:{(w + q) * .035:.2f}s"><path d="M{x - hw:.1f} {y + hh - h:.1f}l{hw} {hh}v{h:.1f}l{-hw} {-hh}Z" fill="{left}"/><path d="M{x + hw:.1f} {y + hh - h:.1f}l{-hw} {hh}v{h:.1f}l{hw} {-hh}Z" fill="{right}"/>'
-                  f'<path d="M{x:.1f} {y - h:.1f}l{hw} {hh} {-hw} {hh} {-hw} {-hh}Z" fill="{tone}"/></g>')
-            k += 1
+def year(t, m, d):
+    """One circle per week on a single line. The area of the circle is the number of contributions."""
+    W, H = (400, 250) if m else (860, 250)
+    s = SVG(W, H, t, f"{d['total']} contributions in the last year. Each circle is a week, and bigger means busier.")
+    sums = [sum(c for _, c in w) for w in d["weeks"]]
+    top, R, pad, y = max(sums) or 1, 34 if m else 50, 36 if m else 52, 158 if m else 150
+    step = (W - pad * 2) / max(1, len(sums) - 1)
     n = str(d["total"])
-    if m:
-        s.add(s.run(396 - 18, 82, n, 78, s.ink, "anton", "end"))
-        s.clip('<path d="M0 62 400 36V120H0Z"/>', s.run(378, 82, n, 78, RED, "anton", "end"))
-        s.add(s.run(378, 108, "contributions in a year", 16, s.ink, "G", "end")); s.add(s.run(378, 129, "last 18 weeks shown", 13.5, s.dim, "g", "end"))
-    else:
-        s.add(s.run(826, 118, n, 122, s.ink, "anton", "end"))
-        s.clip('<path d="M500 88 860 42V140H500Z"/>', s.run(826, 118, n, 122, RED, "anton", "end"))
-        s.add(s.run(826, 156, "contributions in a year", 27, s.ink, "script", "end"))
-        s.text(30, H - 58, "1 tile = 1 day", 19, s.ink, "mono")
-        s.text(30, H - 32, "Taller means busier.", 16, s.dim, "g")
-        for i, (px, py) in enumerate(((560, 40), (520, 110), (300, 420), (250, 366), (40, 372), (838, 190), (600, 168))):
-            s.sprinkle(px, py, i)
-    s.css.append(".bl{animation:bl 7s ease-in-out infinite}@keyframes bl{0%,70%,100%{transform:none}80%{transform:translateY(-9px)}88%{transform:translateY(3px)}}")
+    cut = max(1, len(n) // 2)
+    x = s.duo(0, 60 if m else 66, f"[{n[:cut]}]{n[cut:]}", 58 if m else 68, "clay")
+    s.text(x + 14, 60 if m else 66, "contributions", 26 if m else 32, "dim")
+    s.add(f'<path d="M0 {y}H{W}" stroke="{s.c["line"]}"/>')
+    big = {i for i in sorted(range(len(sums)), key=lambda i: -sums[i])[:3] if sums[i]}
+    last = ""
+    for i, c in enumerate(sums):
+        cx, day = pad + i * step, dt.date.fromisoformat(d["weeks"][i][0][0])
+        r = max(2, R * math.sqrt(c / top)) if c else 1.2
+        s.add(f'<circle cx="{cx:.1f}" cy="{y}" r="{r:.1f}" ' + (f'fill="{s.c["clay" if i in big else "blue"]}" fill-opacity=".28" stroke="{s.c["clay" if i in big else "blue"]}"/>' if c else f'fill="{s.c["dim"]}" fill-opacity=".7"/>'))
+        name = day.strftime("%b")
+        if name != last and day.day <= 7 and (not m or day.month % 3 == 1) and cx < W - 24:
+            s.text(cx, H - 12, name, 16 if m else 17.5, "dim", anchor="middle")
+        last = name
     return s
 
 
@@ -106,9 +107,9 @@ if __name__ == "__main__":
     login, out = sys.argv[1], pathlib.Path(sys.argv[2])
     out.mkdir(parents=True, exist_ok=True)
     data = json.loads(pathlib.Path(os.environ["SAMPLE"]).read_text()) if "SAMPLE" in os.environ else fetch(login)
-    for t in ("dark", "light"):
+    for t in PALETTE:
         for spec in CARDS:
             (out / f"repo-{spec[0].lower()}-{t}.svg").write_text(card(t, spec, data["repos"].get(spec[0], {})).out(), encoding="utf-8")
         for m in (False, True):
-            (out / f"blocks{'-mobile' if m else ''}-{t}.svg").write_text(blocks(t, m, data).out(), encoding="utf-8")
+            (out / f"year{'-mobile' if m else ''}-{t}.svg").write_text(year(t, m, data).out(), encoding="utf-8")
     print(data["total"], "contributions,", len(data["repos"]), "repos")
