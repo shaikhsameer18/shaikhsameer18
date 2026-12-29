@@ -1,0 +1,51 @@
+name: Update profile graphics
+
+on:
+  schedule:
+    - cron: "17 0 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main, "redesign/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      # The live profile reads "output". Test branches write to "output-preview".
+      TARGET: ${{ github.ref == 'refs/heads/main' && 'output' || 'output-preview' }}
+    steps:
+      # Actions are pinned to exact commits so a changed tag cannot alter this job.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Draw stats
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/stats.py "$GITHUB_REPOSITORY_OWNER" dist
+
+      - name: Draw contribution snake
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake-dark.svg?color_snake=#19f0a0&color_dots=#101c2d,#0b4a61,#0d7f9f,#18b2d8,#22d3ff
+            dist/snake-light.svg?color_snake=#08764a&color_dots=#e6eef4,#a9d5e6,#5fb0cf,#1f8ab3,#00719f
+
+      - name: Publish
+        run: |
+          cd dist
+          git init -q -b "$TARGET"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -qm "Update profile graphics"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$TARGET"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

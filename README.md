@@ -1,155 +1,80 @@
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&height=200&color=gradient&text=Sameer%20Ahmed%20Shaikh&textBg=false&fontAlign=50&fontAlignY=30&desc=Cybersecurity%20Analyst%20|%20AppSec%20%7C%20GRC%20%7C%20SOC&descAlignY=50&fontSize=42" width="100%"/>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/hero-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img alt="Sameer Ahmed Shaikh, Cybersecurity GRC Analyst in Mumbai. Open to GRC roles." src="assets/hero-light.svg" width="100%">
+</picture>
 
-  <img src="https://komarev.com/ghpvc/?username=shaikhsameer18&label=Profile%20Views&color=667eea&style=flat-square" alt="Profile views" />
-  <img src="https://img.shields.io/github/followers/shaikhsameer18?label=Followers&style=flat-square&color=764ba2" alt="followers" />
-  <img src="https://img.shields.io/badge/Location-Mumbai%2C%20India-blue?style=flat-square" alt="location" />
+<a href="https://dollarsportfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img alt="Portfolio" src="assets/btn-portfolio-light.svg"></picture></a>
+<a href="https://www.linkedin.com/in/sameerahmed08/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img alt="LinkedIn" src="assets/btn-linkedin-light.svg"></picture></a>
+<a href="mailto:sameer.shaikh0425@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img alt="Email" src="assets/btn-email-light.svg"></picture></a>
+<a href="https://www.credly.com/users/sameer-ahmed-shaikh.d94ed21b"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-credly-dark.svg"><img alt="Credly" src="assets/btn-credly-light.svg"></picture></a>
 
-  <br/>
-  <img src="https://readme-typing-svg.demolab.com/?font=Fira+Code&size=20&pause=1000&color=667eea&center=true&vCenter=true&width=600&lines=Cybersecurity+Analyst+%40+Zoffec+Infotech;AppSec+%7C+GRC+(SEBI+CSCRF)+%7C+SOC;Full-Stack+Web+Developer" alt="Typing SVG"/>
-</div>
+I'm a **Cybersecurity GRC Analyst** in Mumbai and an **ISO/IEC 27001:2022 Lead Auditor**. I help regulated companies meet **SEBI CSCRF** and India's **DPDP Act**: finding the gaps, testing the controls and preparing the evidence auditors ask for.
 
-## 🛡️ About Me
+I also build software, so I can automate compliance work as well as document it. Previously at Zoffec Infotech. **Open to GRC, IT audit and risk roles.**
 
-Cybersecurity Analyst focused on Application Security, GRC, and SOC operations — currently specializing in **SEBI's Cybersecurity and Cyber Resilience Framework (CSCRF)**, India's NIST CSF 2.0-aligned regulatory framework for SEBI-regulated entities. Also a full-stack web developer who ships the platforms this work runs on.
+## Policy
 
-```javascript
-const sameer = {
-    role: "Cybersecurity Analyst @ Zoffec Infotech Pvt. Ltd.",
-    focus: ["Application Security", "GRC — SEBI CSCRF", "SOC Operations"],
-    alsoBuilds: "Full-stack web apps (Next.js / React / TypeScript)",
-    location: "Mumbai, India 🇮🇳",
-};
-```
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/rules-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/rules-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/rules-dark.svg">
+  <img alt="What I work on: SEBI CSCRF gap assessments and audit evidence; ISO/IEC 27001:2022 Lead Auditor; DPDP Act 2023 and 2025 Rules; NIST CSF 2.0 control mapping; BCP and DR mock drills; risk assessment, treatment plans and third-party risk." src="assets/rules-light.svg" width="100%">
+</picture>
 
----
+## Security platforms
 
-## 🏆 Certifications & Learning Platforms
+Built at Zoffec Infotech. The code is private.
 
-<p align="left">
-  <a href="https://www.credly.com/users/sameer-ahmed-shaikh.d94ed21b">
-    <img src="https://img.shields.io/badge/Sophos%20Firewall%20Certified%20Engineer-1D428A?style=for-the-badge" alt="Sophos Firewall Certified Engineer"/>
-  </a>
-  <a href="https://www.credly.com/users/sameer-ahmed-shaikh.d94ed21b">
-    <img src="https://img.shields.io/badge/Credly-FF6B00?style=for-the-badge&logo=credly&logoColor=white" alt="Credly Profile"/>
-  </a>
-  <a href="https://tryhackme.com/p/sameer.shaikh0425">
-    <img src="https://img.shields.io/badge/TryHackMe-212C42?style=for-the-badge&logo=tryhackme&logoColor=white" alt="TryHackMe Profile"/>
-  </a>
-</p>
+| Platform | What it does |
+| :-- | :-- |
+| **GRC Platform** | Tracks SEBI CSCRF controls, risk assessments, treatment plans and vendor reviews in one place |
+| **CTEM Platform** | Finds exposures, ranks them by priority and follows each one through to a fix |
+| **Network Monitoring** | Watches uptime and device health, and raises firewall alerts |
 
----
+## Open source
 
-## 🧰 Tech Stack
+<a href="https://github.com/shaikhsameer18/CodeCollab"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-codecollab-dark.svg"><img alt="CodeCollab: a shared room to code, run, sketch and push to GitHub together in real time" src="assets/card-codecollab-light.svg" width="415"></picture></a>
+<a href="https://github.com/shaikhsameer18/ImposterGame"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-impostergame-dark.svg"><img alt="ImposterGame: a multiplayer party game over WebSockets, no signup needed" src="assets/card-impostergame-light.svg" width="415"></picture></a>
+<a href="https://github.com/shaikhsameer18/LotteryVault"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-lotteryvault-dark.svg"><img alt="LotteryVault: an on-chain lottery on Polygon, written in Solidity" src="assets/card-lotteryvault-light.svg" width="415"></picture></a>
+<a href="https://github.com/shaikhsameer18/DollarsPortfolio2.0"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-portfolio-dark.svg"><img alt="Portfolio Console: my portfolio, built as a live access-control console" src="assets/card-portfolio-light.svg" width="415"></picture></a>
 
-**Security Tools**
-<p align="left">
-  <img src="https://img.icons8.com/color/48/nmap.png" height="48" title="Nmap"/>
-  <img src="https://cdn.simpleicons.org/wireshark/1679A7" height="48" title="Wireshark"/>
-  <img src="https://cdn.simpleicons.org/burpsuite/FF6633" height="48" title="Burp Suite"/>
-  <img src="https://cdn.simpleicons.org/owasp/000000" height="48" title="OWASP" style="background:white;border-radius:6px;padding:2px"/>
-  <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Sophos_logo2.svg" height="48" title="Sophos Firewall" style="background:white;border-radius:6px;padding:2px 8px"/>
-  <img src="https://cdn.simpleicons.org/openvpn/EA7E20" height="48" title="VPN / IPsec"/>
-</p>
+**Try them live:** [CodeCollab](https://codecollabfinal.vercel.app/) · [ImposterGame](https://imposterhunt.vercel.app/) · [Portfolio](https://dollarsportfolio.vercel.app/)
 
-**GRC & Compliance**
-<p align="left">
-  <img src="https://img.shields.io/badge/SEBI-CSCRF-1D428A?style=for-the-badge" alt="SEBI CSCRF"/>
-  <img src="https://img.shields.io/badge/NIST-CSF%202.0%20Aligned-0057B8?style=for-the-badge" alt="NIST CSF 2.0 Aligned"/>
-  <img src="https://img.shields.io/badge/Risk-RARTP%20%2F%20TPRA-8A2BE2?style=for-the-badge" alt="RARTP / TPRA"/>
-</p>
+## Toolkit
 
-**Web Development**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=nextjs,react,tailwind,nodejs,html,css&theme=dark" />
-</p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/tools-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/tools-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg">
+  <img alt="Security: Sophos XGS, Burp Suite, Nmap, Wireshark, OWASP, Kali Linux. Build: TypeScript, React, Next.js, Node.js, Tailwind, Python. Platform: Linux, Windows Server, AWS, Docker, Git, Postman." src="assets/tools-light.svg" width="100%">
+</picture>
 
-**Languages & Scripting**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=python,javascript,typescript,java&theme=dark" />
-</p>
+## Credentials
 
-**Cloud & Endpoint**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=aws,linux,windows&theme=dark" />
-</p>
+- **ISO/IEC 27001:2022 Lead Auditor**
+- **Sophos Firewall Certified Engineer** ([Credly](https://www.credly.com/users/sameer-ahmed-shaikh.d94ed21b))
+- **B.E. Information Technology**, M.H. Saboo Siddik College of Engineering, Mumbai, 2021 to 2025, CGPA **9.06/10**
 
-**Tools & Platforms**
-<p align="left">
-  <img src="https://skillicons.dev/icons?i=git,github,docker,postman,kali&theme=dark" />
-</p>
+**Writing:** [Website Security Isn't Optional: How to Actually Secure Yours](https://www.geekytechh.in/insights/website-security-is-not-optional)
 
-<div align="center">
-  <img src="https://user-images.githubusercontent.com/73097560/115834477-dbab4500-a447-11eb-908a-139a6edaec5c.gif" width="100%"/>
-</div>
+## Activity
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/stats-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/stats-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/stats-dark.svg">
+  <img alt="GitHub contributions, public repositories, stars and top languages, updated daily" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/stats-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/snake-dark.svg">
+  <img alt="A snake eating my GitHub contribution graph" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/snake-light.svg" width="100%">
+</picture>
 
 ---
 
-## 🚧 Featured Projects
+[TryHackMe](https://tryhackme.com/p/sameer.shaikh0425) · [LeetCode](https://www.leetcode.com/shaikhsameer15) · [HackerRank](https://www.hackerrank.com/shaikhsameer18) · [GeekyTechh](https://www.geekytechh.in/) · [Linktree](https://linktr.ee/shaikhsameer18)
 
-- **NMS (Network Monitoring System)** *(private — built at Zoffec Infotech)* — Full network monitoring platform: uptime/downtime tracking, device and configuration checks, and Sophos Firewall-integrated alerting.
-- **GRC Platform** *(private — built at Zoffec Infotech)* — Multi-client SEBI CSCRF compliance portal: tracks 128 regulatory controls, automates Risk Assessment & Risk Treatment Plan (RARTP) workflows, and runs third-party vendor risk assessments (TPRA).
-- **CTEM Platform** *(private — built at Zoffec Infotech)* — Continuous Threat Exposure Management platform for exposure discovery, prioritization, and remediation tracking.
-- **[ImposterGame](https://github.com/shaikhsameer18/ImposterGame)** — Multiplayer web-based social deduction game.
-- **[CodeCollab](https://github.com/shaikhsameer18/CodeCollab)** — Real-time collaborative coding platform with a live editor, whiteboarding, chat, and GitHub integration.
-- **[NextLife](https://github.com/shaikhsameer18/NextLife)** — Personal life-management web app.
-- **[DollarsPortfolio2.0](https://github.com/shaikhsameer18/DollarsPortfolio2.0)** — Personal portfolio site.
-
----
-
-## ✍️ Blogs & Writeups
-
-<p align="left">
-  <a href="https://geekytechh.in/insights/website-security-is-not-optional">
-    <img src="https://img.shields.io/badge/Website%20Security%20Isn't%20Optional-geekytechh.in-1D428A?style=for-the-badge&logo=readme&logoColor=white" alt="Website Security Isn't Optional"/>
-  </a>
-</p>
-
----
-
-## 📈 Contribution Activity
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=shaikhsameer18&theme=react-dark&hide_border=true&area=true" width="100%" alt="Contribution Graph" />
-
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/github-snake-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/github-snake.svg" />
-    <img alt="GitHub contribution snake animation" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/github-snake.svg" width="100%" />
-  </picture>
-</div>
-
----
-
-## 🎓 Education
-
-**M.H. Saboo Siddik College of Engineering, Mumbai** — Bachelor of Engineering, Information Technology (2021 – 2025) — CGPA: **9.06/10**
-
----
-
-## 🌐 Connect With Me
-
-<p align="center">
-  <a href="https://linkedin.com/in/sameerahmed08">
-    <img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"/>
-  </a>
-  <a href="mailto:sameer.shaikh0425@gmail.com">
-    <img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white" alt="Gmail"/>
-  </a>
-  <a href="https://github.com/shaikhsameer18">
-    <img src="https://img.shields.io/badge/GitHub-100000?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"/>
-  </a>
-  <a href="https://www.leetcode.com/shaikhsameer15">
-    <img src="https://img.shields.io/badge/LeetCode-FFA116?style=for-the-badge&logo=LeetCode&logoColor=black" alt="LeetCode"/>
-  </a>
-  <a href="https://www.hackerrank.com/shaikhsameer18">
-    <img src="https://img.shields.io/badge/HackerRank-2EC866?style=for-the-badge&logo=HackerRank&logoColor=white" alt="HackerRank"/>
-  </a>
-  <a href="https://linktr.ee/shaikhsameer18">
-    <img src="https://img.shields.io/badge/Linktree-39E09B?style=for-the-badge&logo=linktree&logoColor=white" alt="Linktree"/>
-  </a>
-</p>
-
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=120&section=footer" width="100%"/>
-</div>
+<img alt="Profile views" src="https://komarev.com/ghpvc/?username=shaikhsameer18&label=Profile%20views&color=00719f&style=flat-square">
