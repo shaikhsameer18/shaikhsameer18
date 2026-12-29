@@ -92,8 +92,9 @@ def wheel(s, cx, cy, R):
               f'stroke="{c[col]}" stroke-opacity=".45" stroke-width="1.5"/>')
         ang += gap
     s.add(f'<circle cx="{cx}" cy="{cy}" r="{R * .48:.1f}" fill="{c["bg"]}" stroke="{c["line"]}"/>')
-    s.text(cx, cy + R * .13, "93", R * .56, "text", "d", "middle")
-    s.text(cx, cy + R * .29, "Annex A controls", R * .105, "mute", "s", "middle")
+    s.text(cx, cy + R * .07, "93", R * .52, "text", "d", "middle")
+    s.text(cx, cy + R * .21, "Annex A", R * .105, "mute", "s", "middle")
+    s.text(cx, cy + R * .33, "controls", R * .105, "mute", "s", "middle")
     s.css.append(f".tk{{animation:on .5s both}}@keyframes on{{from{{opacity:.08}}}}"
                  f".sweep{{transform-origin:{cx}px {cy}px;animation:spin 7s linear infinite}}@keyframes spin{{to{{transform:rotate(360deg)}}}}")
 
