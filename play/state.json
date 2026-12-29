@@ -1,0 +1,20 @@
+{
+ "board": [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
+ ],
+ "over": "",
+ "score": {
+  "visitors": 0,
+  "firewall": 0,
+  "draws": 0
+ },
+ "players": {},
+ "last": [],
+ "wall": []
+}

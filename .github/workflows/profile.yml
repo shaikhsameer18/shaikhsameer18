@@ -25,18 +25,10 @@ jobs:
       # Actions are pinned to exact commits so a changed tag cannot alter this job.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Draw stats
+      - name: Draw repo cards and city
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 scripts/stats.py "$GITHUB_REPOSITORY_OWNER" dist
-
-      - name: Draw contribution snake
-        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-dark.svg?color_snake=#45d695&color_dots=#1c1f26,#55431c,#8f6d2b,#c4983d,#efbd4e
-            dist/snake-light.svg?color_snake=#0b7449&color_dots=#ece5d4,#e3cb8d,#cda447,#ab7c17,#8a5f00
+        run: python3 scripts/live.py "$GITHUB_REPOSITORY_OWNER" dist
 
       - name: Publish
         run: |
