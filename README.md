@@ -9,7 +9,7 @@
 
 <a href="https://github.com/shaikhsameer18"><img alt="Visitor count" src="https://komarev.com/ghpvc/?username=shaikhsameer18&label=visitors&color=4a7562&style=flat-square"></a>
 <a href="https://github.com/shaikhsameer18?tab=followers"><img alt="Followers" src="https://img.shields.io/github/followers/shaikhsameer18?style=flat-square&label=followers&color=5b7f99&labelColor=333b47"></a>
-<a href="https://github.com/shaikhsameer18?tab=repositories"><img alt="Stars" src="https://img.shields.io/github/stars/shaikhsameer18?affiliations=OWNER&style=flat-square&label=stars&color=8a7350&labelColor=333b47"></a>
+<a href="https://github.com/shaikhsameer18/shaikhsameer18/issues?q=is%3Aissue+is%3Aclosed"><img alt="Visitor moves" src="https://img.shields.io/github/issues-closed-raw/shaikhsameer18/shaikhsameer18?style=flat-square&label=visitor%20moves&color=8a7350&labelColor=333b47"></a>
 <a href="https://github.com/shaikhsameer18/shaikhsameer18/commits/main/"><img alt="Last update" src="https://img.shields.io/github/last-commit/shaikhsameer18/shaikhsameer18?style=flat-square&label=page%20updated&color=74699f&labelColor=333b47"></a>
 <a href="https://www.gsdcouncil.org/badge/t67Qc5O?v=7000067691"><img alt="ISO 27001 Lead Auditor, select to verify" src="https://img.shields.io/badge/ISO%2027001-lead%20auditor-95616a?style=flat-square&labelColor=333b47"></a>
 
@@ -132,13 +132,16 @@ Nobody has signed yet. **You could be the first.**
 
 ## Toolbox
 
+<p>
 <img alt="Burp Suite" src="https://img.shields.io/badge/Burp%20Suite-4a7562?style=flat-square&logo=burpsuite&logoColor=d3dae3">
 <img alt="Wireshark" src="https://img.shields.io/badge/Wireshark-4a7562?style=flat-square&logo=wireshark&logoColor=d3dae3">
 <img alt="Kali Linux" src="https://img.shields.io/badge/Kali%20Linux-4a7562?style=flat-square&logo=kalilinux&logoColor=d3dae3">
 <img alt="OWASP" src="https://img.shields.io/badge/OWASP-4a7562?style=flat-square&logo=owasp&logoColor=d3dae3">
 <img alt="Nmap" src="https://img.shields.io/badge/Nmap-4a7562?style=flat-square">
 <img alt="Sophos" src="https://img.shields.io/badge/Sophos-4a7562?style=flat-square">
+</p>
 
+<p>
 <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-4f6f88?style=flat-square&logo=typescript&logoColor=d3dae3">
 <img alt="React" src="https://img.shields.io/badge/React-4f6f88?style=flat-square&logo=react&logoColor=d3dae3">
 <img alt="Next.js" src="https://img.shields.io/badge/Next.js-4f6f88?style=flat-square&logo=nextdotjs&logoColor=d3dae3">
@@ -146,13 +149,16 @@ Nobody has signed yet. **You could be the first.**
 <img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-4f6f88?style=flat-square&logo=tailwindcss&logoColor=d3dae3">
 <img alt="Python" src="https://img.shields.io/badge/Python-4f6f88?style=flat-square&logo=python&logoColor=d3dae3">
 <img alt="Solidity" src="https://img.shields.io/badge/Solidity-4f6f88?style=flat-square&logo=solidity&logoColor=d3dae3">
+</p>
 
+<p>
 <img alt="Linux" src="https://img.shields.io/badge/Linux-685f8f?style=flat-square&logo=linux&logoColor=d3dae3">
 <img alt="Docker" src="https://img.shields.io/badge/Docker-685f8f?style=flat-square&logo=docker&logoColor=d3dae3">
 <img alt="Git" src="https://img.shields.io/badge/Git-685f8f?style=flat-square&logo=git&logoColor=d3dae3">
 <img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-685f8f?style=flat-square&logo=githubactions&logoColor=d3dae3">
 <img alt="Postman" src="https://img.shields.io/badge/Postman-685f8f?style=flat-square&logo=postman&logoColor=d3dae3">
 <img alt="Vercel" src="https://img.shields.io/badge/Vercel-685f8f?style=flat-square&logo=vercel&logoColor=d3dae3">
+</p>
 
 ## My year as a city
 
