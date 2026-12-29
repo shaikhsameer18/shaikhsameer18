@@ -24,7 +24,7 @@
 <a href="https://www.gsdcouncil.org/badge/t67Qc5O?v=7000067691"><img alt="ISO 27001 Lead Auditor, select to verify" src="https://img.shields.io/badge/ISO%2027001-lead%20auditor-ff5fa8?labelColor=000000&style=for-the-badge" height="28"></a>
 </p>
 
-**This page is a program, and you can use it.** [Beat my firewall](#play), [survive an incident](#night) or [sign the wall](#wall).
+**This page is a program, and you can use it.** [Beat my firewall](#user-content-play), [survive an incident](#user-content-night) or [sign the wall](#user-content-wall).
 
 <a name="play"></a>
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-play-dark.svg"><img alt="Beat my firewall" src="assets/h-play-light.svg" height="58"></picture></h2>
@@ -119,7 +119,7 @@ No login needed. Open the choice you would make.
 >
 > **You survived the night shift.** 🎉 Contained, reported and fixed at the cause.
 >
-> Want the real version? Read my [breach runbook](https://github.com/shaikhsameer18/shaikhsameer18/blob/main/grc-lab/dpdp/breach-runbook.md), then [stamp the wall](#wall).
+> Want the real version? Read my [breach runbook](https://github.com/shaikhsameer18/shaikhsameer18/blob/main/grc-lab/dpdp/breach-runbook.md), then [stamp the wall](#user-content-wall).
 >
 > </details>
 >
