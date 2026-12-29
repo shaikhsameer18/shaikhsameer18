@@ -24,9 +24,8 @@
 <a href="https://www.gsdcouncil.org/badge/t67Qc5O?v=7000067691"><img alt="ISO 27001 Lead Auditor, select to verify" src="https://img.shields.io/badge/ISO%2027001-lead%20auditor-ff5fa8?labelColor=000000&style=for-the-badge" height="28"></a>
 </p>
 
-**This page is a program, and you can use it.** [Beat my firewall](#user-content-play), [survive an incident](#user-content-night) or [sign the wall](#user-content-wall).
+<a name="play"></a>**This page is a program, and you can use it.** [Beat my firewall](#user-content-play), [survive an incident](#user-content-night) or [sign the wall](#user-content-wall).
 
-<a name="play"></a>
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-play-dark.svg"><img alt="Beat my firewall" src="assets/h-play-light.svg" height="58"></picture></h2>
 
 Connect four in a row before the firewall does. You need a GitHub account. Pick a column, then press the green button.
@@ -50,7 +49,8 @@ Connect four in a row before the firewall does. You need a GitHub account. Pick 
 
 <!-- game:end -->
 
-<a name="night"></a>
+<p><a name="night"></a><br><br></p>
+
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-night-dark.svg"><img alt="Survive the night shift" src="assets/h-night-light.svg" height="58"></picture></h2>
 
 No login needed. Open the choice you would make.
@@ -127,7 +127,8 @@ No login needed. Open the choice you would make.
 
 </details>
 
-<a name="wall"></a>
+<p><a name="wall"></a><br><br></p>
+
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-wall-dark.svg"><img alt="The visitor wall" src="assets/h-wall-light.svg" height="58"></picture></h2>
 
 <!-- wall:start -->
@@ -137,7 +138,6 @@ Nobody has signed yet. **You could be the first.**
 
 <!-- wall:end -->
 
-<a name="made"></a>
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-made-dark.svg"><img alt="Things I made" src="assets/h-made-light.svg" height="58"></picture></h2>
 
 <a href="https://github.com/shaikhsameer18/shaikhsameer18/tree/main/grc-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-shaikhsameer18-dark.svg"><img alt="GRC Lab: security audit kits you can fork and reuse" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-shaikhsameer18-light.svg" width="415"></picture></a>
@@ -147,7 +147,6 @@ Nobody has signed yet. **You could be the first.**
 
 **Try now:** [open a CodeCollab room](https://codecollabfinal.vercel.app/) · [start an ImposterGame](https://imposterhunt.vercel.app/)
 
-<a name="tools"></a>
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-tools-dark.svg"><img alt="My daily tools" src="assets/h-tools-light.svg" height="58"></picture></h2>
 
 <p>
@@ -159,7 +158,6 @@ Nobody has signed yet. **You could be the first.**
 </picture>
 </p>
 
-<a name="year"></a>
 <h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-year-dark.svg"><img alt="A year in blocks" src="assets/h-year-light.svg" height="58"></picture></h2>
 
 <p>
