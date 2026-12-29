@@ -35,8 +35,8 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake-dark.svg?color_snake=#19f0a0&color_dots=#101c2d,#0b4a61,#0d7f9f,#18b2d8,#22d3ff
-            dist/snake-light.svg?color_snake=#08764a&color_dots=#e6eef4,#a9d5e6,#5fb0cf,#1f8ab3,#00719f
+            dist/snake-dark.svg?color_snake=#45d695&color_dots=#1c1f26,#55431c,#8f6d2b,#c4983d,#efbd4e
+            dist/snake-light.svg?color_snake=#0b7449&color_dots=#ece5d4,#e3cb8d,#cda447,#ab7c17,#8a5f00
 
       - name: Publish
         run: |

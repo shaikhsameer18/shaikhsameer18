@@ -11,13 +11,12 @@ GLYPHS = json.loads((HERE / "glyphs.json").read_text(encoding="utf-8"))
 ICONS = json.loads((HERE / "icons.json").read_text(encoding="utf-8"))
 
 THEMES = {
-    "dark": dict(bg="#060b14", panel="#0b1424", line="#1b3049", grid="#0d1a2b", text="#e3eef8",
-                 mute="#8ba0b6", cyan="#22d3ff", green="#19f0a0", purple="#a58bff",
-                 amber="#ffb938", red="#ff7185", btn="#22d3ff", btntext="#04111c"),
-    "light": dict(bg="#f7fafc", panel="#ffffff", line="#cfdce7", grid="#eaf1f6", text="#0c1a29",
-                  mute="#4d6176", cyan="#00719f", green="#08764a", purple="#6440c4",
-                  amber="#8f5600", red="#bd2440", btn="#00719f", btntext="#ffffff"),
+    "dark": dict(bg="#0c0d10", panel="#15171c", line="#2b2e37", soft="#1c1f26", text="#f4f0e6", mute="#a8a397",
+                 gold="#efbd4e", green="#45d695", red="#ff6d5a", orange="#ff9d45", blue="#86adff", ink="#171307"),
+    "light": dict(bg="#fbf8f0", panel="#ffffff", line="#ddd4bf", soft="#f2ecdd", text="#1b1a17", mute="#655e4f",
+                  gold="#8a5f00", green="#0b7449", red="#b8321f", orange="#a34c00", blue="#2b55b8", ink="#ffffff"),
 }
+RISK = {"Critical": "red", "High": "orange", "Medium": "gold", "Low": "green"}
 
 
 def esc(s):
@@ -33,10 +32,10 @@ class SVG:
         self.body.append(s)
 
     @staticmethod
-    def width(s, size, font="m", track=0):
+    def width(s, size, font="s", track=0):
         return sum(GLYPHS[font][ch][0] for ch in s) * size / 1000 + track * max(len(s) - 1, 0)
 
-    def text(self, x, y, s, size=13, fill="text", font="m", anchor="start", track=0, cls=""):
+    def text(self, x, y, s, size=13, fill="text", font="s", anchor="start", track=0, cls=""):
         w = self.width(s, size, font, track)
         x -= {"start": 0, "middle": w / 2, "end": w}[anchor]
         k = size / 1000
@@ -60,20 +59,33 @@ class SVG:
     def hline(self, x1, x2, y, extra=""):
         self.add(f'<path d="M{x1} {y}H{x2}" stroke="{self.c["line"]}"{extra}/>')
 
-    def icon(self, name, x, y, size, fill="cyan"):
-        self.add(f'<path transform="translate({x:g} {y:g}) scale({size / 24:g})" '
-                 f'fill="{self.c.get(fill, fill)}" d="{ICONS[name]}"/>')
+    def icon(self, name, x, y, size, fill="gold", weight=1.75):
+        solid, d = ICONS[name]
+        c = self.c.get(fill, fill)
+        paint = f'fill="{c}"' if solid else (f'stroke="{c}" stroke-width="{weight}" stroke-linecap="round" '
+                                             'stroke-linejoin="round"')
+        self.add(f'<path transform="translate({x:g} {y:g}) scale({size / 24:g})" {paint} d="{d}"/>')
 
-    def frame(self, r=12):
+    def badge(self, name, x, y, size=40, col="gold"):
+        """An icon in a tinted tile."""
+        c = self.c[col]
+        self.add(f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{size * .25:g}" fill="{c}" '
+                 f'fill-opacity=".13" stroke="{c}" stroke-opacity=".45"/>')
+        k = size * .56
+        self.icon(name, x + (size - k) / 2, y + (size - k) / 2, k, col)
+
+    def frame(self, r=14, crop=True):
         self.rect(.5, .5, self.w - 1, self.h - 1, "bg", "line", r)
+        if crop:  # registration marks, like a printed audit file
+            w, h, g = self.w, self.h, 14
+            d = "".join(f"M{x} {y}h{a}M{x} {y}v{b}" for x, y, a, b in
+                        ((g, g, 9, 9), (w - g, g, -9, 9), (g, h - g, 9, -9), (w - g, h - g, -9, -9)))
+            self.add(f'<path d="{d}" stroke="{self.c["mute"]}" stroke-opacity=".55"/>')
 
-    def titlebar(self, left, right="", h=34):
-        self.add(f'<path d="M1 {h}H{self.w - 1}" stroke="{self.c["line"]}"/>')
-        for i, col in enumerate(("red", "amber", "green")):
-            self.add(f'<circle cx="{18 + i * 14}" cy="{h / 2}" r="4" fill="{self.c[col]}" opacity=".85"/>')
-        self.text(68, h / 2 + 4, left, 11.5, "mute")
-        if right:
-            self.text(self.w - 16, h / 2 + 4, right, 11.5, "green", anchor="end")
+    def head(self, x, y, title, sub="", size=30):
+        self.text(x, y, title, size, "text", "d")
+        if sub:
+            self.text(x, y + 22, sub, 13.5, "mute")
 
     def out(self):
         defs = "".join(f'<path id="{gid}" d="{GLYPHS[f][ch][1]}"/>' for (f, ch), gid in self.used.items())
@@ -86,7 +98,7 @@ class SVG:
                 f'{style}<defs>{defs}</defs>{"".join(self.body)}</svg>')
 
 
-def wrap(s, size, width, font="m"):
+def wrap(s, size, width, font="s"):
     lines, cur = [], ""
     for word in s.split():
         t = f"{cur} {word}".strip()

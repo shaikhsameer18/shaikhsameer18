@@ -1,0 +1,93 @@
+5.1|Security policy set|I|Policy set v2.1, approved by the CEO, reviewed yearly
+5.2|Security roles assigned|I|RACI chart, CISO appointment letter
+5.3|Duties split between people|P|One engineer can both approve and deploy payment changes|Require a second approver on the payments repository|Head of Engineering|High
+5.4|Management backs the policy|I|Quarterly security review minutes
+5.5|Contacts with authorities|P|No recorded contact for CERT-In or the Data Protection Board|Add both to the incident contact list and test it twice a year|CISO|Medium
+5.6|Contacts with expert groups|I|Membership of an industry security forum
+5.7|Threat intelligence|M|Alerts arrive by email and nobody reviews them|Assign an owner and hold a weekly 15-minute review with logged actions|SOC Lead|Medium
+5.8|Security in projects|P|Security review happens only on large projects|Add a security question set to every project start form|Product Head|Medium
+5.9|Asset inventory|P|Cloud assets are listed, laptops and SaaS tools are not|Merge MDM, SSO and AWS exports into one inventory with named owners|IT Manager|High
+5.10|Acceptable use|I|Acceptable use policy, signed on joining
+5.11|Return of assets|I|Exit checklist, last five leavers sampled
+5.12|Information classification|P|Four classes are defined but documents are not marked|Mark templates and set default classes in the document system|CISO|Low
+5.13|Labelling|M|No labels on files or exports|Turn on automatic labels for customer data exports|IT Manager|Low
+5.14|Information transfer|I|Transfer policy, TLS enforced, secure file link tool
+5.15|Access control rules|I|Access control policy, role matrix
+5.16|Identity management|I|Single sign-on, unique IDs, no shared accounts in sample
+5.17|Passwords and secrets|P|Two shared service passwords found in a team wiki|Move to the secrets vault, rotate both, scan the wiki monthly|Platform Lead|High
+5.18|Access rights|P|Access reviews are done, but leavers kept access for up to 9 days|Link the HR exit event to automatic access removal within 24 hours|IT Manager|High
+5.19|Supplier security|P|Critical suppliers are reviewed, the support vendor is not|Assess the support vendor and set a yearly review cycle|Vendor Manager|High
+5.20|Security in supplier contracts|P|Four older contracts have no breach reporting clause|Add a clause with a 24-hour reporting time at renewal|Legal Counsel|Medium
+5.21|ICT supply chain|M|No inventory of third-party code|Generate a software bill of materials in every build|Platform Lead|Medium
+5.22|Supplier monitoring|P|No record of reviews after onboarding|Review critical suppliers every quarter against agreed measures|Vendor Manager|Medium
+5.23|Cloud service security|I|Cloud baseline, shared responsibility matrix
+5.24|Incident planning|I|Incident response plan v1.4
+5.25|Event assessment|I|Severity matrix, ten tickets sampled
+5.26|Incident response|I|Two incident records traced from alert to closure
+5.27|Learning from incidents|P|Reviews are held but actions are not tracked|Log every action in the risk tracker with an owner and date|SOC Lead|Medium
+5.28|Evidence collection|M|No procedure for preserving logs after an incident|Write a short evidence procedure and train the on-call team|SOC Lead|Medium
+5.29|Security during disruption|P|The continuity plan does not cover security controls|Add access, logging and backup checks to the plan|BCP Manager|Medium
+5.30|ICT readiness for continuity|P|Recovery was tested for the database only|Run a full service recovery drill against the 4-hour target|BCP Manager|High
+5.31|Legal requirements|P|The register does not include the DPDP Rules 2025|Add DPDP obligations and dates to the legal register|Legal Counsel|High
+5.32|Intellectual property|I|Licence register, open-source policy
+5.33|Protection of records|I|Retention schedule, write-once storage for audit logs
+5.34|Privacy and personal data|P|No complete data inventory or rights process|Complete the DPDP readiness plan|Data Protection Lead|High
+5.35|Independent review|M|No independent security review in the last 12 months|Schedule an internal audit before the stage 1 audit|CISO|High
+5.36|Compliance with policies|P|Checks are informal|Add quarterly control tests with saved evidence|CISO|Medium
+5.37|Written procedures|I|Runbooks for backup, deployment and recovery
+6.1|Screening|I|Background check records, eight joiners sampled
+6.2|Employment terms|I|Security clauses in contracts
+6.3|Awareness and training|P|71% completed yearly training against a 95% target|Automate reminders and report completion to managers monthly|HR Manager|Medium
+6.4|Disciplinary process|I|HR policy section 9
+6.5|Duties after leaving|I|Exit letter with confidentiality reminder
+6.6|Confidentiality agreements|I|Signed agreements, ten sampled
+6.7|Remote working|I|Remote work policy, device encryption report
+6.8|Event reporting|I|Report button and chat channel, tested
+7.1|Physical perimeter|I|Office floor plan, access-controlled doors
+7.2|Physical entry|I|Badge logs, visitor register
+7.3|Securing offices|I|Locked server and records rooms
+7.4|Physical monitoring|I|CCTV with 30-day retention
+7.5|Environmental threats|I|Fire detection test certificate
+7.6|Working in secure areas|I|Escort rule for visitors
+7.7|Clear desk and screen|P|Unlocked screens seen on two of twelve desks|Set a 5-minute screen lock and run spot checks|IT Manager|Low
+7.8|Equipment placement|I|Site walk-through
+7.9|Assets off site|I|Encrypted laptops, tracking enabled
+7.10|Storage media|I|USB storage blocked by policy
+7.11|Supporting utilities|I|UPS service record
+7.12|Cabling security|I|Locked network cabinet
+7.13|Equipment maintenance|I|Maintenance contract and log
+7.14|Secure disposal|P|Three wiped laptops have no wipe certificate|Require a certificate before disposal is approved|IT Manager|Low
+8.1|User devices|I|Device management, 98% compliant
+8.2|Privileged access|P|Six standing cloud administrators|Move to time-limited admin access and keep two emergency accounts|Platform Lead|High
+8.3|Limiting information access|I|Role-based access, tested on five roles
+8.4|Source code access|I|Repository permissions reviewed
+8.5|Secure sign-in|I|Multi-factor sign-in enforced through SSO
+8.6|Capacity|I|Autoscaling, capacity dashboard
+8.7|Malware protection|I|Endpoint protection on all laptops
+8.8|Technical vulnerabilities|P|Critical fixes take 34 days on average against a 14-day target|Set fix times by severity and report overdue items weekly|Platform Lead|High
+8.9|Configuration management|P|Baselines exist but changes from them are not detected|Turn on drift alerts for production|Platform Lead|Medium
+8.10|Deletion of information|M|Customer data is kept with no end date|Set retention rules and automate deletion|Data Protection Lead|High
+8.11|Data masking|P|Test systems hold a copy of real customer records|Replace with masked data and delete the copy|Head of Engineering|High
+8.12|Data leak prevention|M|No checks on bulk downloads or email|Start with alerts on customer data exports|SOC Lead|Medium
+8.13|Backup|I|Daily backups, restore test record
+8.14|Redundancy|I|Two availability zones
+8.15|Logging|P|Application logs are kept for only 90 days|Extend retention to at least one year|Platform Lead|High
+8.16|Monitoring|I|Alerts reviewed around the clock
+8.17|Clock sync|I|Managed time service
+8.18|Privileged utilities|I|Restricted and logged
+8.19|Software installation|I|Approved software list
+8.20|Network security|I|Firewall rule review, June 2026
+8.21|Network service security|I|Provider agreements reviewed
+8.22|Network separation|I|Separate production and corporate networks
+8.23|Web filtering|I|DNS filtering on all devices
+8.24|Cryptography|I|Encryption standard, managed keys
+8.25|Secure development lifecycle|I|Development policy, review gates
+8.26|Application security needs|I|Security requirements template
+8.27|Secure design|I|Design principles, threat model for payments
+8.28|Secure coding|I|Static analysis in the build
+8.29|Security testing|P|The last penetration test was 16 months ago|Commission a test before the stage 1 audit, then yearly|CISO|High
+8.30|Outsourced development|N|All software is built in-house
+8.31|Separate environments|I|Separate cloud accounts
+8.32|Change management|I|Ten changes traced to approval
+8.33|Test information|P|Same finding as 8.11|Covered by the 8.11 action|Head of Engineering|High
+8.34|Protection during audit testing|I|Read-only auditor accounts
