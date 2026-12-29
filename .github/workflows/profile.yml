@@ -25,7 +25,7 @@ jobs:
       # Actions are pinned to exact commits so a changed tag cannot alter this job.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Draw repo cards and city
+      - name: Draw repo cards and blocks
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 scripts/live.py "$GITHUB_REPOSITORY_OWNER" dist

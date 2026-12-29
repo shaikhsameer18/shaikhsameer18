@@ -1,122 +1,194 @@
-"""Draws the banner and the game pieces:  python3 scripts/build.py"""
+"""Draws the banner, headings, tickers and game pieces:  python3 scripts/build.py"""
 import math
 import pathlib
 import random
-from kit import SVG
+from kit import BLU, GRN, PNK, RED, SPRINKLE, SVG, YEL
 
 OUT = pathlib.Path(__file__).parent.parent / "assets"
+FLIP = [("anton", "script", "pixel"), ("abril", "glitch", "black"), ("fat", "neon", "anton"),
+        ("pixel", "abril", "fat"), ("glitch", "anton", "script"), ("neon", "fat", "abril")]
 
 
-def skyline(s, x0, x1, base, lo, hi, col, seed, lamps=0):
-    rnd, x, d, win = random.Random(seed), x0, f"M{x0} {base}", []
-    while x < x1:
-        w, h = rnd.randint(16, 34), rnd.randint(lo, hi)
-        d += f"V{base - h}" + (f"h{w / 2:g}v-9v9h{w / 2:g}" if rnd.random() < .22 else f"h{w}")
-        for wy in range(base - h + 7, base - 6, 10):
-            for wx in range(x + 5, x + w - 5, 8):
-                if rnd.random() < lamps:
-                    win.append((wx, wy))
-        x += w
-    s.add(f'<path d="{d}V{base}Z" fill="{s.c[col]}"/>')
-    for i, (wx, wy) in enumerate(win):
-        s.add(f'<rect class="w{i % 5}" x="{wx}" y="{wy}" width="3" height="4" rx=".6" fill="{s.c["lamp"]}" opacity=".8"/>')
+def burst(cx, cy, r, n, fill, cls=""):
+    pts = " ".join(f"{cx + q * math.cos(math.pi * k / n):.1f},{cy + q * math.sin(math.pi * k / n):.1f}" for k in range(2 * n) for q in [r if k % 2 else r * .74])
+    return f'<polygon class="{cls}" style="transform-origin:{cx}px {cy}px" points="{pts}" fill="{fill}"/>'
 
 
-def banner(t, m):
-    W, H, sea = (400, 430, 312) if m else (860, 360, 262)
-    dark = t == "dark"
-    s = SVG(W, H, t, "A calm Mumbai evening by the sea, with a lit skyline and a cable bridge. Hi, I'm Sameer. I break things safely, then build them better.")
-    s.grad("sky", (0, "s1", 1), (.62, "s2", 1), (1, "s3", 1))
-    s.add(f'<rect width="{W}" height="{sea + 4}" fill="url(#sky)"/>')
-    ox, oy = (306, 176) if m else (690, 82)
-    if dark:
-        rnd = random.Random(4)
-        for i in range(34 if m else 70):
-            s.add(f'<circle class="st{i % 4}" cx="{rnd.randint(8, W - 8)}" cy="{rnd.randint(8, sea - 110)}" r="{rnd.choice((.8, 1, 1.4))}" fill="{s.c["orb"]}" opacity=".7"/>')
-    for r, o in ((74, .06), (52, .1), (33, .95)):
-        s.add(f'<circle cx="{ox}" cy="{oy}" r="{r}" fill="{s.c["orb"]}" opacity="{o}"/>')
-    if dark:
-        for dx, dy, r in ((-9, -7, 6), (8, 5, 8), (-5, 14, 4)):
-            s.add(f'<circle cx="{ox + dx}" cy="{oy + dy}" r="{r}" fill="#cfc3a8" opacity=".45"/>')
-    for i, (cx, cy, k) in enumerate(((40, 172, .8), (170, 206, .6)) if m else ((500, 52, .9), (760, 150, .8), (560, 128, .7))):
-        s.add(f'<g class="cl{i % 2}"><path transform="translate({cx} {cy}) scale({k})" d="M0 18a12 12 0 0 1 12-14 18 18 0 0 1 34-3 14 14 0 0 1 25 5 11 11 0 0 1 9 12Z" fill="{s.c["orb"]}" opacity="{.1 if dark else .55}"/></g>')
-    skyline(s, 0, W, sea, 22, 74 if not m else 62, "far", 11)
-    skyline(s, 0, 250 if m else 520, sea, 14, 46, "near", 7, .3 if dark else .16)
-    # the bridge
-    c, deck = s.c["near"], sea - 20
-    px = (296,) if m else (610, 742)
-    top = sea - (96 if m else 128)
-    for p in px:
-        for k in range(1, 9):
-            for sg in (-1, 1):
-                s.add(f'<path d="M{p} {top + 8 + k * 3}L{p + sg * k * (12 if m else 15)} {deck}" stroke="{c}" stroke-width="1"/>')
-        s.add(f'<path d="M{p} {top}L{p - 9} {sea + 4}M{p} {top}L{p + 9} {sea + 4}" stroke="{c}" stroke-width="4.5" stroke-linecap="round"/>'
-              f'<circle class="bc" cx="{p}" cy="{top - 3}" r="2.5" fill="{s.c["rose"]}"/>')
-    bx = 180 if m else 470
-    s.add(f'<path d="M{bx} {deck}H{W}" stroke="{c}" stroke-width="5"/>')
-    for q in range(bx + 14, W, 44):
-        s.add(f'<path d="M{q} {deck}V{sea + 4}" stroke="{c}" stroke-width="3"/>')
-    for i in range(4):
-        rev = i % 2
-        s.add(f'<circle class="car{rev}" style="animation-delay:-{i * 3.7:.1f}s" cx="0" cy="{deck - 5 + rev * 1.5}" r="1.9" fill="{s.c["rose" if rev else "lamp"]}"/>')
-    # the sea
-    s.grad("sea", (0, "sea1", 1), (1, "sea2", 1))
-    s.add(f'<rect y="{sea}" width="{W}" height="{H - sea}" fill="url(#sea)"/>')
-    for i in range(7):
-        w = 58 - i * 5
-        s.add(f'<rect class="rf{i % 3}" x="{ox - w / 2}" y="{sea + 8 + i * 12}" width="{w}" height="2.6" rx="1.3" fill="{s.c["orb"]}" opacity="{.5 - i * .05:.2f}"/>')
-    for i, (dy, o) in enumerate(((22, .5), (46, .65), (72, .85))):
-        d = f"M-120 {sea + dy}" + "".join("q15 -7 30 0t30 0" for _ in range(W // 60 + 5)) + f"V{H + 4}H-120Z"
-        s.add(f'<path class="wv{i}" d="{d}" fill="{s.c["sea2"]}" opacity="{o}"/>')
-    bxx, byy = (92, sea + 44) if m else (330, sea + 42)
-    s.add(f'<g class="boat"><path d="M{bxx - 22} {byy}h44l-7 11h-30Z" fill="{"#7d6a80" if dark else s.c["near"]}"/><path d="M{bxx} {byy - 3}v-32l19 28ZM{bxx - 3} {byy - 3}v-24l-14 20Z" fill="{s.c["orb"]}" opacity=".85"/>'
-          f'<circle cx="{bxx + 16}" cy="{byy - 5}" r="2.4" fill="{s.c["lamp"]}"/></g>')
-    x = 28 if m else 44
-    s.text(x, 78 if m else 92, "Hi, I'm Sameer", 38 if m else 58, "text", "b")
-    s.text(x, 112 if m else 128, "I break things safely,", 18 if m else 21, "text")
-    s.text(x, 135 if m else 154, "then build them better.", 18 if m else 21, "text")
+def hero(t, m):
+    s = SVG(*((400, 640) if m else (860, 500)), t, "SAMEER, in letters that keep changing font. I break things safely, then build them better.", 18)
+    W, H, ink = s.w, s.h, s.ink
+    cw, ch, gap = (112, 132, 10) if m else (124, 188, 6)
+    ox, oy = (22, 26) if m else (43, 36)
+    cells = [(ox + (i % 3) * (cw + gap), oy + (i // 3) * (ch + gap)) if m else (ox + i * (cw + gap), oy) for i in range(6)]
+    letters = lambda i, fill: "".join(
+        f'<g class="v v{k}" style="animation-delay:{k * 3 + i * .22:.2f}s">{s.fit(FLIP[i][k], "SAMEER"[i], cells[i][0] + 7, cells[i][1] + 8, cw - 14, ch - 16, fill)}</g>' for k in range(3))
+    for i, (x, y) in enumerate(cells):
+        s.clip(f'<rect x="{x}" y="{y}" width="{cw}" height="{ch}"/>', letters(i, ink))
+    # a ball made of dots
+    bx, by, R = (292, 502, 92) if m else (716, 350, 104)
+    n = 13
+    for a in range(-n, n + 1):
+        for b in range(-n, n + 1):
+            d = math.hypot(a, b) / n
+            if d < 1:
+                light = max(0, (-a * .5 - b * .6) / n * .75 + math.sqrt(1 - d * d) * .62)
+                s.add(f'<circle class="d{(a + b) % 4}" cx="{bx + a * R / n:.1f}" cy="{by + b * R / n:.1f}" r="{.7 + light * R / n * .56:.2f}" fill="{ink}"/>')
+    # the line, in five fonts
+    if m:
+        s.mixed(22, 346, [("I ", 26, "g", ink), ("BREAK", 40, "glitch", ink)])
+        s.mixed(22, 392, [("things safely,", 31, "script", ink)])
+        s.mixed(22, 442, [("then ", 26, "g", ink), ("BUILD", 25, "pixel", ink)])
+        s.mixed(22, 486, [("them ", 26, "g", ink)]); s.mixed(22, 540, [("better.", 46, "abril", ink)])
+    else:
+        s.mixed(43, 300, [("I ", 34, "g", ink), ("BREAK", 58, "glitch", ink), (" things safely,", 42, "script", ink)])
+        s.mixed(43, 374, [("then ", 34, "g", ink), ("BUILD", 36, "pixel", ink), (" them ", 34, "g", ink), ("better.", 60, "abril", ink)])
+    # moving checkerboard
+    q, by0 = 17, H - 51
+    d = "".join(f"M{x * q} {by0 + r * q}h{q}v{q}h-{q}Z" for r in range(3) for x in range(-2, W // q + 3) if (x + r) % 2)
+    s.add(f'<path class="chk" d="{d}" fill="{ink}"/>')
+    # shapes that flip black and white wherever they pass
+    inv = 'fill="#fff" style="mix-blend-mode:difference"'
+    s.add(f'<g style="mix-blend-mode:difference"><path class="slab" d="M{W * .5} -20H{W * 2.4}V{H + 20}H{W * .5 - 120}Z" fill="#fff"/></g>'
+          f'<g style="mix-blend-mode:difference"><circle class="orb" cx="{W * .3}" cy="{H * .42}" r="{58 if m else 84}" fill="#fff"/></g>')
+    # colour: half of some letters, plus sprinkles
+    for i, col in ((0, RED), (2, BLU), (3, YEL), (5, GRN)):
+        x, y = cells[i]
+        lo = (f"M{x} {y + ch * .62}L{x + cw} {y + ch * .44}V{y + ch}H{x}Z", f"M{x + cw * .5} {y}H{x + cw}V{y + ch}H{x + cw * .5}Z")[i % 2]
+        s.clip(f'<path d="{lo}"/>', letters(i, col))
+    s.add(burst(*((352, 330, 32) if m else (806, 262, 40)), 11, YEL, "spin"))
+    s.add(s.run(*((352, 338) if m else (806, 272)), "hi!", 23 if m else 29, "#000", "script", "middle"))
+    pts = [(200, 14), (390, 120), (12, 312), (250, 318), (385, 392), (180, 560), (20, 572), (352, 572), (262, 452), (150, 306)] if m else \
+          [(24, 22), (300, 18), (560, 20), (840, 30), (22, 250), (470, 250), (590, 262), (612, 330), (598, 420), (660, 432), (836, 330), (820, 430), (430, 412), (230, 424), (60, 422), (330, 330), (842, 190), (700, 238)]
+    for i, (x, y) in enumerate(pts):
+        s.sprinkle(x, y, i, .9 if m else 1.1)
     s.css.append(
-        "@keyframes tw{50%{opacity:.15}}" + "".join(f".st{i}{{animation:tw {4 + i * 1.3}s {i * .7}s ease-in-out infinite}}" for i in range(4)) +
-        "@keyframes wi{0%,70%{opacity:.8}80%,95%{opacity:.12}}" + "".join(f".w{i}{{animation:wi {11 + i * 4}s {i * 2.1}s infinite}}" for i in range(5)) +
-        "@keyframes cl{to{transform:translateX(38px)}}.cl0{animation:cl 26s ease-in-out infinite alternate}.cl1{animation:cl 34s ease-in-out infinite alternate-reverse}"
-        f"@keyframes c0{{from{{transform:translateX({bx}px)}}to{{transform:translateX({W + 10}px)}}}}@keyframes c1{{from{{transform:translateX({W + 10}px)}}to{{transform:translateX({bx}px)}}}}"
-        ".car0{animation:c0 15s linear infinite}.car1{animation:c1 17s linear infinite}.bc{animation:tw 2.8s infinite}"
-        "@keyframes wv{to{transform:translateX(60px)}}.wv0{animation:wv 13s linear infinite}.wv1{animation:wv 9s linear infinite reverse}.wv2{animation:wv 7s linear infinite}"
-        "@keyframes rf{50%{transform:translateX(5px);opacity:.2}}.rf0{animation:rf 4s ease-in-out infinite}.rf1{animation:rf 5.2s ease-in-out infinite}.rf2{animation:rf 3.4s ease-in-out infinite}"
-        f".boat{{transform-origin:{bxx}px {byy + 6}px;animation:bo 6s ease-in-out infinite}}@keyframes bo{{0%,100%{{transform:rotate(-2.5deg)}}50%{{transform:translateY(3px) rotate(2.5deg)}}}}")
+        ".v{animation:v 9s infinite}.v1,.v2{opacity:0}@keyframes v{0%{opacity:1;transform:translateY(200px)}3.500%,30%{opacity:1;transform:none}33.300%{opacity:1;transform:translateY(-200px)}33.310%,100%{opacity:0;transform:translateY(-200px)}}"
+        ".v0{animation-name:v0}@keyframes v0{0%,30%{opacity:1;transform:none}33.300%{opacity:1;transform:translateY(-200px)}33.310%,96.400%{opacity:0;transform:translateY(200px)}96.410%{opacity:1;transform:translateY(200px)}100%{opacity:1;transform:none}}"
+        f".slab{{animation:slab 14s ease-in-out infinite}}@keyframes slab{{0%,12%,100%{{transform:none}}45%,57%{{transform:translateX({-W * .3:.0f}px)}}80%{{transform:translateX({W * .24:.0f}px)}}}}"
+        f".orb{{animation:orb 11s ease-in-out infinite}}@keyframes orb{{0%,100%{{transform:none}}25%{{transform:translate({W * .42:.0f}px,{H * .12:.0f}px)}}50%{{transform:translate({W * .18:.0f}px,{H * .36:.0f}px) scale(1.300)}}75%{{transform:translate({-W * .16:.0f}px,{H * .1:.0f}px) scale(.7)}}}}"
+        f".chk{{animation:chk 1.600s linear infinite}}@keyframes chk{{to{{transform:translateX({2 * q}px)}}}}"
+        ".spin{animation:spin 12s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}"
+        "@keyframes dt{50%{opacity:.25}}" + "".join(f".d{i}{{animation:dt 3.200s {i * .4:.1f}s ease-in-out infinite}}" for i in range(4)))
+    return s
+
+
+def heading(t, big, big_font, small, small_font, col, seed):
+    """Two fonts, two colours. The right part sits on an inverted block."""
+    H, pad = 74, 18
+    fs = {"pixel": 32, "neon": 46, "fat": 38, "glitch": 48, "anton": 46, "abril": 50, "black": 50}[big_font]
+    ss = {"script": 34, "mono": 27, "abril": 38, "G": 32, "anton": 40}[small_font]
+    w1, w2 = SVG.width(small, ss, small_font), SVG.width(big, fs, big_font)
+    s = SVG(int(w1 + w2 + pad * 3 + 40), H, t, f"{small} {big}", clear=True)
+    s.text(2, 50, small, ss, s.ink, small_font)
+    x = w1 + 16
+    s.add(f'<path d="M{x + 8:.1f} 4H{x + w2 + pad * 2 + 8:.1f}L{x + w2 + pad * 2:.1f} {H - 4}H{x:.1f}Z" fill="{s.ink}"/>')
+    base = 50 if big_font != "pixel" else 53
+    tx = x + pad + 3
+    s.add(s.run(tx, base, big, fs, s.bg, big_font))
+    s.add(f'<clipPath id="lo"><path class="cut" d="M{x:.0f} 46L{x + w2 + 60:.0f} 32V{H}H{x:.0f}Z"/></clipPath><g clip-path="url(#lo)">{s.run(tx, base, big, fs, col, big_font)}</g>')
+    s.css.append(".cut{animation:cut 5s ease-in-out infinite}@keyframes cut{50%{transform:translateY(-14px)}}")
+    s.sprinkle(x + w2 + pad * 2 + 22, 18, seed, .95)
+    s.sprinkle(x + w2 + pad * 2 + 24, 54, seed + 3, .8)
+    return s
+
+
+def ticker(t, m, rows, title, h=58):
+    """Bands of text sliding past each other. Each word has its own font."""
+    s = SVG(400 if m else 860, h * len(rows), t, title, 10)
+    for r, words in enumerate(rows):
+        y, inv = r * h, r % 2 == 0
+        a, b = (s.ink, s.bg) if inv else (s.bg, s.ink)
+        s.add(f'<rect y="{y}" width="{s.w}" height="{h}" fill="{a}"/>')
+        x, inner, keep = 0, "", s.body
+        s.body = []
+        for i, (word, font) in enumerate(words):
+            size = {"pixel": 21, "neon": 31, "fat": 26, "glitch": 32, "anton": 33, "abril": 33, "black": 36, "script": 29, "mono": 27, "G": 30}[font]
+            col = SPRINKLE[(i + r * 2) % 5]
+            s.text(x, y + h / 2 + size * (.36 if font != "pixel" else .5), word, size, b, font)
+            x += s.width(word, size, font) + 24
+            s.add(f'<g transform="translate({x:.1f} {y + h / 2})"><path class="ts" d="M0-11 3-3 11 0 3 3 0 11-3 3-11 0-3-3Z" fill="{col}"/></g>')
+            x += 28
+        inner, s.body = "".join(s.body), keep
+        reps = math.ceil(s.w / x) + 1
+        cls = f"tk{r}"
+        s.add(f'<g class="{cls}">' + "".join(f'<g transform="translate({k * x:.1f} 0)">{inner}</g>' for k in range(reps)) + "</g>")
+        fr, to = (0, -x) if r % 2 == 0 else (-x, 0)
+        s.css.append(f".{cls}{{animation:{cls} {x / 42:.1f}s linear infinite}}@keyframes {cls}{{from{{transform:translateX({fr:.1f}px)}}to{{transform:translateX({to:.1f}px)}}}}")
+    s.css.append(".ts{animation:ts 6s linear infinite}@keyframes ts{to{transform:rotate(360deg)}}")
+    return s
+
+
+def bye(t, m):
+    s = SVG(*((400, 210) if m else (860, 230)), t, "Say hi. Send me an email.", 18)
+    W, H = s.w, s.h
+    k = .52 if m else 1
+    y = 132 if m else 158
+    x = s.text(22 if m else 40, y, "SAY", 170 * k, s.ink, "anton")
+    s.text(x + 26 * k, y, "Hi!", 176 * k, s.ink, "abril")
+    s.text(24 if m else 44, H - 24, "I read every email.", 19 if m else 22, s.ink, "mono")
+    s.add(f'<g style="mix-blend-mode:difference"><circle class="o1" cx="{W * .78:.0f}" cy="{H / 2:.0f}" r="{H * .62:.0f}" fill="#fff"/></g>'
+          f'<g style="mix-blend-mode:difference"><circle class="o2" cx="{W * .3:.0f}" cy="{H / 2:.0f}" r="{H * .34:.0f}" fill="#fff"/></g>')
+    cx, cy, r = W - (62 if m else 120), H / 2, 40 if m else 62
+    s.add(burst(cx, cy, r, 12, RED, "spin"))
+    s.add(f'<g transform="translate({cx} {cy}) scale({r / 62:.2f})"><rect x="-26" y="-18" width="52" height="36" rx="4" fill="#fff"/><path d="m-24-14 24 19L24-14" stroke="#000" stroke-width="4" stroke-linejoin="round"/></g>')
+    for i, (px, py) in enumerate(((.06, .12), (.42, .1), (.55, .82), (.66, .2), (.95, .12), (.93, .9), (.2, .07))):
+        s.sprinkle(round(W * px), round(H * py), i + 1)
+    s.css.append(f".spin{{animation:spin 14s linear infinite}}@keyframes spin{{to{{transform:rotate(360deg)}}}}.o1{{animation:o1 10s ease-in-out infinite}}@keyframes o1{{50%{{transform:translateX({-W * .4:.0f}px)}}}}"
+                 f".o2{{animation:o2 8s ease-in-out infinite}}@keyframes o2{{50%{{transform:translateX({W * .3:.0f}px)}}}}")
     return s
 
 
 def piece(kind):
-    ring = {"red": "#e0a3a9", "blue": "#93bcd6"}
-    fill = {"red": "#c67c84", "blue": "#6397b8"}
     who = kind.split("-")[0]
-    svg = '<rect x="1.5" y="1.5" width="45" height="45" rx="11" fill="#333b47"/>'
+    b = '<rect x="1" y="1" width="46" height="46" rx="6" fill="#000" stroke="#fff" stroke-opacity=".55" stroke-width="1.500"/>'
     if who == "empty":
-        svg += '<circle cx="24" cy="24" r="16" fill="#262c35"/>'
+        b += '<circle cx="24" cy="24" r="3" fill="#fff" fill-opacity=".45"/>'
     else:
-        svg += f'<circle cx="24" cy="24" r="16" fill="{fill[who]}" stroke="{ring[who]}" stroke-width="2"/>'
-        svg += ('<path d="m18 18 12 12m0-12L18 30" stroke="#fff" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>' if who == "red"
-                else '<path d="M24 15.500l7 2.800v5.200c0 5-3 7.800-7 9.500-4-1.700-7-4.500-7-9.500v-5.200Z" fill="#fff" fill-opacity=".85"/>')
+        col = RED if who == "red" else BLU
+        b += f'<circle cx="24" cy="24" r="17" fill="#fff"/><path d="M12 36A17 17 0 0 0 36 12Z" fill="{col}"/>'
+        b += ('<path d="m17.500 17.500 13 13m0-13-13 13" stroke="#000" stroke-width="4.500" stroke-linecap="round"/>' if who == "red"
+              else '<path d="M24 13.500l8.500 3.300v6.400c0 6-3.700 9.400-8.500 11.300-4.800-1.900-8.500-5.300-8.500-11.300v-6.400Z" fill="#000"/>')
         if kind.endswith("win"):
-            svg += '<rect x="2.500" y="2.500" width="43" height="43" rx="10" stroke="#e6c98f" stroke-width="3"/>'
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">{svg}</svg>'
+            b += f'<rect x="2" y="2" width="44" height="44" rx="5" stroke="{YEL}" stroke-width="4"/>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">{b}</svg>'
 
 
 def drop(n):
-    s = SVG(48, 40, "dark", f"Play column {n}")
-    s.add('<rect x="1.5" y="1.5" width="45" height="37" rx="11" fill="#4a7562"/>')
-    s.text(24, 21, str(n), 17, "#ffffff", "b", "middle")
-    s.add('<path d="m18.500 27 5.500 5 5.500-5" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/>')
+    s = SVG(48, 48, "light", f"Play column {n}", 6)
+    font, col = ["anton", "abril", "pixel", "black", "fat", "glitch", "script"][n - 1], SPRINKLE[(n - 1) % 5]
+    s.add('<rect x="1" y="1" width="46" height="46" rx="5" stroke="#000" stroke-width="2"/>')
+    s.add(s.fit(font, str(n), 10, 6, 28, 27, "#000"))
+    s.clip('<path d="M0 26 48 13V48H0Z"/>', s.fit(font, str(n), 10, 6, 28, 27, col))
+    s.add('<path d="M18 38h12l-6 6Z" fill="#000"/>')
     return s.out()
 
 
+HEADS = [("play", "FIREWALL", "glitch", "Beat my", "script", RED), ("night", "NIGHT SHIFT", "pixel", "Survive the", "abril", BLU),
+         ("wall", "WALL", "fat", "The visitor", "mono", PNK), ("made", "MADE", "anton", "Things I", "script", GRN),
+         ("tools", "Tools", "black", "My daily", "G", RED), ("year", "BLOCKS", "abril", "A year in", "mono", BLU)]
+SAY = [[("BREAK IT", "glitch"), ("safely", "script"), ("BUILD IT", "anton"), ("better", "abril"), ("PLAY THE GAME", "pixel"), ("Sign the wall", "black"), ("MUMBAI", "fat")]]
+KIT = [[("Burp Suite", "anton"), ("Wireshark", "script"), ("KALI LINUX", "glitch"), ("OWASP", "fat"), ("Nmap", "abril"), ("Sophos", "mono"), ("ISO 27001", "pixel")],
+       [("TypeScript", "G"), ("React", "script"), ("NEXT.JS", "pixel"), ("Node.js", "anton"), ("Tailwind", "abril"), ("PYTHON", "fat"), ("Solidity", "black")],
+       [("Linux", "mono"), ("DOCKER", "anton"), ("Git", "abril"), ("GitHub Actions", "script"), ("POSTMAN", "fat"), ("Vercel", "black"), ("AWS", "pixel")]]
+KIT_ALT = "Tools I use: " + ", ".join(w for r in KIT for w, _ in r).title().replace("Iso", "ISO") + "."
+
 if __name__ == "__main__":
     (OUT / "game").mkdir(parents=True, exist_ok=True)
+    for f in OUT.rglob("*.svg"):
+        f.unlink()
+    put = lambda n, d: (OUT / f"{n}.svg").write_text(d, encoding="utf-8")
     for t in ("dark", "light"):
         for m in (False, True):
-            (OUT / f"banner{'-mobile' if m else ''}-{t}.svg").write_text(banner(t, m).out(), encoding="utf-8")
+            x = f"{'-mobile' if m else ''}-{t}"
+            put("hero" + x, hero(t, m).out())
+            put("ticker" + x, ticker(t, m, SAY, "Break it safely. Build it better. Play the game. Sign the wall. Mumbai.").out())
+            put("tools" + x, ticker(t, m, KIT, KIT_ALT, 62).out())
+            put("bye" + x, bye(t, m).out())
+        for i, (slug, big, bf, small, sf, col) in enumerate(HEADS):
+            put(f"h-{slug}-{t}", heading(t, big, bf, small, sf, col, i).out())
     for k in ("empty", "red", "blue", "red-win", "blue-win"):
-        (OUT / "game" / f"{k}.svg").write_text(piece(k), encoding="utf-8")
+        put(f"game/{k}", piece(k))
     for n in range(1, 8):
-        (OUT / "game" / f"drop-{n}.svg").write_text(drop(n), encoding="utf-8")
+        put(f"game/drop-{n}", drop(n))
+    fs = list(OUT.rglob("*.svg"))
+    print(len(fs), "graphics,", sum(f.stat().st_size for f in fs) // 1024, "KB, biggest", max((f.stat().st_size // 1024, f.name) for f in fs))

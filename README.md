@@ -1,21 +1,32 @@
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="assets/banner-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img alt="A calm Mumbai evening by the sea, with a lit skyline and a cable bridge. Hi, I'm Sameer. I break things safely, then build them better." src="assets/banner-light.svg" width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/hero-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/hero-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img alt="SAMEER, in letters that keep changing font. I break things safely, then build them better." src="assets/hero-light.svg" width="100%">
 </picture>
 </p>
 
-<a href="https://github.com/shaikhsameer18"><img alt="Visitor count" src="https://komarev.com/ghpvc/?username=shaikhsameer18&label=visitors&color=4a7562&style=flat-square"></a>
-<a href="https://github.com/shaikhsameer18?tab=followers"><img alt="Followers" src="https://img.shields.io/github/followers/shaikhsameer18?style=flat-square&label=followers&color=5b7f99&labelColor=333b47"></a>
-<a href="https://github.com/shaikhsameer18/shaikhsameer18/issues?q=is%3Aissue+is%3Aclosed"><img alt="Visitor moves" src="https://img.shields.io/github/issues-closed-raw/shaikhsameer18/shaikhsameer18?style=flat-square&label=visitor%20moves&color=8a7350&labelColor=333b47"></a>
-<a href="https://github.com/shaikhsameer18/shaikhsameer18/commits/main/"><img alt="Last update" src="https://img.shields.io/github/last-commit/shaikhsameer18/shaikhsameer18?style=flat-square&label=page%20updated&color=74699f&labelColor=333b47"></a>
-<a href="https://www.gsdcouncil.org/badge/t67Qc5O?v=7000067691"><img alt="ISO 27001 Lead Auditor, select to verify" src="https://img.shields.io/badge/ISO%2027001-lead%20auditor-95616a?style=flat-square&labelColor=333b47"></a>
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/ticker-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/ticker-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/ticker-dark.svg">
+  <img alt="Break it safely. Build it better. Play the game. Sign the wall." src="assets/ticker-light.svg" width="100%">
+</picture>
+</p>
 
-I'm into security, compliance and building things for the web. **This page is a small program, and you can use it:** [beat my firewall](#beat-my-firewall), [survive an incident](#survive-the-night-shift) or [sign the wall](#visitor-wall).
+<p align="center">
+<a href="https://github.com/shaikhsameer18"><img alt="Visitor count" src="https://komarev.com/ghpvc/?username=shaikhsameer18&label=VISITORS&color=ff3b30&style=for-the-badge" height="28"></a>
+<a href="https://github.com/shaikhsameer18?tab=followers"><img alt="Followers" src="https://img.shields.io/github/followers/shaikhsameer18?label=followers&color=2f7bff&labelColor=000000&style=for-the-badge" height="28"></a>
+<a href="https://github.com/shaikhsameer18/shaikhsameer18/issues?q=is%3Aissue+is%3Aclosed"><img alt="Moves played by visitors" src="https://img.shields.io/github/issues-closed-raw/shaikhsameer18/shaikhsameer18?label=moves%20played&color=ffcc00&labelColor=000000&style=for-the-badge" height="28"></a>
+<a href="https://github.com/shaikhsameer18/shaikhsameer18/commits/main/"><img alt="Last update" src="https://img.shields.io/github/last-commit/shaikhsameer18/shaikhsameer18?label=updated&color=00c26e&labelColor=000000&style=for-the-badge" height="28"></a>
+<a href="https://www.gsdcouncil.org/badge/t67Qc5O?v=7000067691"><img alt="ISO 27001 Lead Auditor, select to verify" src="https://img.shields.io/badge/ISO%2027001-lead%20auditor-ff5fa8?labelColor=000000&style=for-the-badge" height="28"></a>
+</p>
 
-## Beat my firewall
+**This page is a program, and you can use it.** [Beat my firewall](#play), [survive an incident](#night) or [sign the wall](#wall).
+
+<h2 id="play"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-play-dark.svg"><img alt="Beat my firewall" src="assets/h-play-light.svg" height="58"></picture></h2>
 
 Connect four in a row before the firewall does. You need a GitHub account. Pick a column, then press the green button.
 
@@ -38,7 +49,7 @@ Connect four in a row before the firewall does. You need a GitHub account. Pick 
 
 <!-- game:end -->
 
-## Survive the night shift
+<h2 id="night"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-night-dark.svg"><img alt="Survive the night shift" src="assets/h-night-light.svg" height="58"></picture></h2>
 
 No login needed. Open the choice you would make.
 
@@ -106,7 +117,7 @@ No login needed. Open the choice you would make.
 >
 > **You survived the night shift.** 🎉 Contained, reported and fixed at the cause.
 >
-> Want the real version? Read my [breach runbook](https://github.com/shaikhsameer18/shaikhsameer18/blob/main/grc-lab/dpdp/breach-runbook.md), then [stamp the wall](#visitor-wall).
+> Want the real version? Read my [breach runbook](https://github.com/shaikhsameer18/shaikhsameer18/blob/main/grc-lab/dpdp/breach-runbook.md), then [stamp the wall](#wall).
 >
 > </details>
 >
@@ -114,7 +125,7 @@ No login needed. Open the choice you would make.
 
 </details>
 
-## Visitor wall
+<h2 id="wall"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-wall-dark.svg"><img alt="The visitor wall" src="assets/h-wall-light.svg" height="58"></picture></h2>
 
 <!-- wall:start -->
 **Leave a stamp:** [👋 Wave](https://github.com/shaikhsameer18/shaikhsameer18/issues/new?title=sign%3A+wave&body=Press+the+green+button+to+send+this.+The+page+updates+in+under+a+minute.) &nbsp; [☕ Coffee](https://github.com/shaikhsameer18/shaikhsameer18/issues/new?title=sign%3A+coffee&body=Press+the+green+button+to+send+this.+The+page+updates+in+under+a+minute.) &nbsp; [🛡️ Shield](https://github.com/shaikhsameer18/shaikhsameer18/issues/new?title=sign%3A+shield&body=Press+the+green+button+to+send+this.+The+page+updates+in+under+a+minute.) &nbsp; [🚀 Rocket](https://github.com/shaikhsameer18/shaikhsameer18/issues/new?title=sign%3A+rocket&body=Press+the+green+button+to+send+this.+The+page+updates+in+under+a+minute.)
@@ -123,58 +134,48 @@ Nobody has signed yet. **You could be the first.**
 
 <!-- wall:end -->
 
-## Things I've made
+<h2 id="made"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-made-dark.svg"><img alt="Things I made" src="assets/h-made-light.svg" height="58"></picture></h2>
 
-<a href="https://github.com/shaikhsameer18/shaikhsameer18/tree/main/grc-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-grc-lab-dark.svg"><img alt="GRC Lab: security audit kits for a made-up company" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-grc-lab-light.svg" width="415"></picture></a>
-<a href="https://github.com/shaikhsameer18/CodeCollab"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-codecollab-dark.svg"><img alt="CodeCollab: code, run, sketch and push to GitHub together" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-codecollab-light.svg" width="415"></picture></a>
+<a href="https://github.com/shaikhsameer18/shaikhsameer18/tree/main/grc-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-shaikhsameer18-dark.svg"><img alt="GRC Lab: security audit kits you can fork and reuse" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-shaikhsameer18-light.svg" width="415"></picture></a>
+<a href="https://github.com/shaikhsameer18/CodeCollab"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-codecollab-dark.svg"><img alt="CodeCollab: code, run and sketch together in one shared room" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-codecollab-light.svg" width="415"></picture></a>
 <a href="https://github.com/shaikhsameer18/ImposterGame"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-impostergame-dark.svg"><img alt="ImposterGame: a multiplayer bluffing game" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-impostergame-light.svg" width="415"></picture></a>
 <a href="https://github.com/shaikhsameer18/LotteryVault"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-lotteryvault-dark.svg"><img alt="LotteryVault: an on-chain lottery in Solidity" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-lotteryvault-light.svg" width="415"></picture></a>
 
 **Try now:** [open a CodeCollab room](https://codecollabfinal.vercel.app/) · [start an ImposterGame](https://imposterhunt.vercel.app/)
 
-## Toolbox
-
-<p>
-<img alt="Burp Suite" src="https://img.shields.io/badge/Burp%20Suite-4a7562?style=flat-square&logo=burpsuite&logoColor=d3dae3">
-<img alt="Wireshark" src="https://img.shields.io/badge/Wireshark-4a7562?style=flat-square&logo=wireshark&logoColor=d3dae3">
-<img alt="Kali Linux" src="https://img.shields.io/badge/Kali%20Linux-4a7562?style=flat-square&logo=kalilinux&logoColor=d3dae3">
-<img alt="OWASP" src="https://img.shields.io/badge/OWASP-4a7562?style=flat-square&logo=owasp&logoColor=d3dae3">
-<img alt="Nmap" src="https://img.shields.io/badge/Nmap-4a7562?style=flat-square">
-<img alt="Sophos" src="https://img.shields.io/badge/Sophos-4a7562?style=flat-square">
-</p>
-
-<p>
-<img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-4f6f88?style=flat-square&logo=typescript&logoColor=d3dae3">
-<img alt="React" src="https://img.shields.io/badge/React-4f6f88?style=flat-square&logo=react&logoColor=d3dae3">
-<img alt="Next.js" src="https://img.shields.io/badge/Next.js-4f6f88?style=flat-square&logo=nextdotjs&logoColor=d3dae3">
-<img alt="Node.js" src="https://img.shields.io/badge/Node.js-4f6f88?style=flat-square&logo=nodedotjs&logoColor=d3dae3">
-<img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-4f6f88?style=flat-square&logo=tailwindcss&logoColor=d3dae3">
-<img alt="Python" src="https://img.shields.io/badge/Python-4f6f88?style=flat-square&logo=python&logoColor=d3dae3">
-<img alt="Solidity" src="https://img.shields.io/badge/Solidity-4f6f88?style=flat-square&logo=solidity&logoColor=d3dae3">
-</p>
-
-<p>
-<img alt="Linux" src="https://img.shields.io/badge/Linux-685f8f?style=flat-square&logo=linux&logoColor=d3dae3">
-<img alt="Docker" src="https://img.shields.io/badge/Docker-685f8f?style=flat-square&logo=docker&logoColor=d3dae3">
-<img alt="Git" src="https://img.shields.io/badge/Git-685f8f?style=flat-square&logo=git&logoColor=d3dae3">
-<img alt="GitHub Actions" src="https://img.shields.io/badge/GitHub%20Actions-685f8f?style=flat-square&logo=githubactions&logoColor=d3dae3">
-<img alt="Postman" src="https://img.shields.io/badge/Postman-685f8f?style=flat-square&logo=postman&logoColor=d3dae3">
-<img alt="Vercel" src="https://img.shields.io/badge/Vercel-685f8f?style=flat-square&logo=vercel&logoColor=d3dae3">
-</p>
-
-## My year as a city
+<h2 id="tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-tools-dark.svg"><img alt="My daily tools" src="assets/h-tools-light.svg" height="58"></picture></h2>
 
 <p>
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/city-mobile-dark.svg">
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/city-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/city-dark.svg">
-  <img alt="My GitHub contributions over the last year, drawn as a city with one building for each week" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/city-light.svg" width="100%">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/tools-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/tools-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/tools-dark.svg">
+  <img alt="Tools I use: Burp Suite, Wireshark, Kali Linux, OWASP, Nmap, Sophos, TypeScript, React, Next.js, Node.js, Tailwind, Python, Solidity, Linux, Docker, Git, GitHub Actions, Postman, Vercel and AWS." src="assets/tools-light.svg" width="100%">
 </picture>
 </p>
 
----
+<h2 id="year"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-year-dark.svg"><img alt="A year in blocks" src="assets/h-year-light.svg" height="58"></picture></h2>
 
-**Say hi:** [LinkedIn](https://www.linkedin.com/in/sameerahmed08/) · [Portfolio](https://dollarsportfolio.vercel.app/) · [Email](mailto:sameer.shaikh0425@gmail.com) · [TryHackMe](https://tryhackme.com/p/sameer.shaikh0425)
+<p>
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/blocks-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/blocks-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/blocks-dark.svg">
+  <img alt="My GitHub contributions over the last year. Every day is a tile, and busy days rise up as blocks." src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/blocks-light.svg" width="100%">
+</picture>
+</p>
 
-<sub>The game, wall, cards and city run on GitHub Actions. [See how it works](https://github.com/shaikhsameer18/shaikhsameer18/tree/main/scripts).</sub>
+<p>
+<a href="mailto:sameer.shaikh0425@gmail.com">
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/bye-mobile-dark.svg">
+  <source media="(max-width: 600px)" srcset="assets/bye-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/bye-dark.svg">
+  <img alt="Say hi. Send me an email." src="assets/bye-light.svg" width="100%">
+</picture>
+</a>
+</p>
+
+<p align="center">
+<b><a href="https://www.linkedin.com/in/sameerahmed08/">LinkedIn</a> · <a href="https://dollarsportfolio.vercel.app/">Portfolio</a> · <a href="https://tryhackme.com/p/sameer.shaikh0425">TryHackMe</a> · <a href="https://github.com/shaikhsameer18/shaikhsameer18/tree/main/scripts">How this page works</a></b>
+</p>
