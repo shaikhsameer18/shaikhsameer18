@@ -5,14 +5,23 @@ Words in [brackets] take the second colour.
 """
 import json
 import math
+import os
 import pathlib
 import re
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent / "assets"
 GLYPHS, LOGOS, ICONS = (json.loads((HERE / f"{n}.json").read_text(encoding="utf-8")) for n in ("glyphs", "logos", "icons"))
-THEMES = {"light": dict(ink="#1f2440", dim="#58607a", line="#d9def0", tile="#f5f6ff", accent="#5a68dc", page="#ffffff"),
-          "dark": dict(ink="#eef0ff", dim="#a3abc4", line="#2b3150", tile="#171c30", accent="#98a5ff", page="#0d1117")}
+PALETTES = {
+ "emerald": {"light": dict(ink="#12262a", dim="#50666a", line="#d3e3df", tile="#f2f8f6", accent="#0c7a69", page="#ffffff", b1="#0a3a3a", b2="#0f6b5e", b3="#2a9d84", two="#f6d79b"),
+             "dark": dict(ink="#e9f3f0", dim="#9db3ae", line="#22383a", tile="#111d21", accent="#63cdb4", page="#0d1117", b1="#0a2c2e", b2="#0d5148", b3="#1f7d69", two="#f6d79b")},
+ "navy": {"light": dict(ink="#14233b", dim="#54637a", line="#d6dfeb", tile="#f4f7fb", accent="#b4552d", page="#ffffff", b1="#0f1f3a", b2="#1d3a63", b3="#33608f", two="#ffb48a"),
+          "dark": dict(ink="#ebf0f8", dim="#a0adc0", line="#26334a", tile="#121a28", accent="#f2a27c", page="#0d1117", b1="#0f1c33", b2="#1a3355", b3="#2b5178", two="#ffb48a")},
+ "graphite": {"light": dict(ink="#1c1d21", dim="#5e6068", line="#dfe0e4", tile="#f7f7f8", accent="#9a6a08", page="#ffffff", b1="#17181c", b2="#26282e", b3="#3d4048", two="#f0c25e"),
+              "dark": dict(ink="#f1f1f3", dim="#a6a8b0", line="#2c2f37", tile="#16181e", accent="#e5b95a", page="#0d1117", b1="#1a1c21", b2="#282b32", b3="#3b3f49", two="#f0c25e")},
+}
+# To try another look:  PAL=navy python3 scripts/build.py
+THEMES = PALETTES[os.environ.get("PAL", "emerald")]
 
 
 class SVG:
@@ -49,6 +58,8 @@ class SVG:
         k = min(box / w, box / h)
         if name == "aws" and self.t == "dark":
             body = body.replace("#252f3e", self.c["ink"]).replace("#252F3E", self.c["ink"])
+        if name == "socketio" and self.t == "dark":
+            body = re.sub("#fff(?:fff)?|white", self.c["tile"], body, flags=re.I)
         if name == "github":
             body = body.replace("#161614", self.c["ink"])
         self.add(f'<g transform="translate({cx - w * k / 2:.2f} {cy - h * k / 2:.2f}) scale({k:.5f})" fill="#000">{body.replace("INK", self.c["ink"])}</g>')
@@ -79,16 +90,17 @@ def wave(w, base, amp, length, bottom):
 def banner(t, m, foot=False):
     w, h = (400, 70 if foot else 216) if m else (860, 84 if foot else 230)
     s = SVG(w, h, t, "" if foot else "Sameer Ahmed Shaikh. Cybersecurity Analyst. AppSec, GRC and SOC.")
-    a, b = ("#667eea", "#764ba2") if t == "light" else ("#4f61c4", "#5d3c86")
-    s.defs = f'<linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop stop-color="{b if foot else a}"/><stop offset="1" stop-color="{a if foot else b}"/></linearGradient><clipPath id="c"><rect width="{w}" height="{h}" rx="{0 if foot else 14}"/></clipPath>'
-    top, bot = (0, h) if foot else (h - 34, h)
+    stops = [s.c["b1"], s.c["b2"], s.c["b3"]]
+    s.defs = ('<linearGradient id="g" x1="0" y1="0" x2="1" y2=".25">' + "".join(f'<stop offset="{i / 2}" stop-color="{c}"/>' for i, c in enumerate(stops[::-1] if foot else stops))
+              + f'</linearGradient><radialGradient id="l" cx=".82" cy="0" r=".7"><stop stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+              f'<pattern id="d" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#fff" fill-opacity=".1"/></pattern><clipPath id="c"><rect width="{w}" height="{h}" rx="{0 if foot else 14}"/></clipPath>')
     long = 400 if m else 860
     waves = f'<path class="w1" d="{wave(w, h - 38, 22, long, h + 40)}" fill="{s.c["page"]}" fill-opacity=".3"/><path class="w2" d="{wave(w, h - 20, 18, long, h + 40)}" fill="{s.c["page"]}"/>'
     if foot:
         s.add(f'<g clip-path="url(#c)"><g transform="matrix(1 0 0 -1 0 {h})"><rect width="{w}" height="{h}" fill="url(#g)"/>{waves}</g></g>')
     else:
-        s.add(f'<g clip-path="url(#c)"><rect width="{w}" height="{h}" fill="url(#g)"/>{waves}</g>')
-        two = "#ffffff|#ffdca8"
+        s.add(f'<g clip-path="url(#c)"><rect width="{w}" height="{h}" fill="url(#g)"/><rect width="{w}" height="{h}" fill="url(#l)"/><rect width="{w}" height="{h}" fill="url(#d)"/>{waves}</g>')
+        two = f"#ffffff|{s.c['two']}"
         if m:
             s.text(200, 66, "[Sam]eer Ahmed", 34, two, "b", "middle")
             s.text(200, 106, "[Sha]ikh", 34, two, "b", "middle")

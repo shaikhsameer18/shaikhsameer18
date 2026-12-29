@@ -2,11 +2,11 @@
 
 <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/banner-mobile-dark.svg"><source media="(max-width: 600px)" srcset="assets/banner-mobile-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg"><img alt="Sameer Ahmed Shaikh. Cybersecurity Analyst. AppSec, GRC and SOC." src="assets/banner-light.svg" width="100%"></picture>
 
-<img src="https://readme-typing-svg.demolab.com/?font=Sora&weight=600&size=20&duration=3500&pause=1400&color=7C8CF0&center=true&vCenter=true&width=420&height=40&lines=Cybersecurity+Analyst;AppSec+%7C+GRC+(SEBI+CSCRF)+%7C+SOC;Full-Stack+Web+Developer;Open+to+GRC+roles" alt="Cybersecurity Analyst. AppSec, GRC and SOC. Full-stack web developer. Open to GRC roles.">
+<img src="https://readme-typing-svg.demolab.com/?font=Sora&weight=600&size=20&duration=3500&pause=1400&color=2A9D84&center=true&vCenter=true&width=420&height=40&lines=Cybersecurity+Analyst;AppSec+%7C+GRC+(SEBI+CSCRF)+%7C+SOC;Full-Stack+Web+Developer;Open+to+GRC+roles" alt="Cybersecurity Analyst. AppSec, GRC and SOC. Full-stack web developer. Open to GRC roles.">
 
-<a href="https://github.com/shaikhsameer18"><img src="https://komarev.com/ghpvc/?username=shaikhsameer18&label=Profile%20Views&color=667eea&style=flat-square" alt="Profile views"></a>
-<a href="https://github.com/shaikhsameer18?tab=followers"><img src="https://img.shields.io/github/followers/shaikhsameer18?label=Followers&style=flat-square&color=6f6bc8" alt="Followers"></a>
-<img src="https://img.shields.io/badge/Location-Mumbai%2C%20India-764ba2?style=flat-square" alt="Location: Mumbai, India">
+<a href="https://github.com/shaikhsameer18"><img src="https://komarev.com/ghpvc/?username=shaikhsameer18&label=Profile%20Views&color=0a3a3a&style=flat-square" alt="Profile views"></a>
+<a href="https://github.com/shaikhsameer18?tab=followers"><img src="https://img.shields.io/github/followers/shaikhsameer18?label=Followers&style=flat-square&color=0f6b5e" alt="Followers"></a>
+<img src="https://img.shields.io/badge/Location-Mumbai%2C%20India-2a9d84?style=flat-square" alt="Location: Mumbai, India">
 
 </div>
 
@@ -57,7 +57,7 @@ const sameer = {
 
 <div align="center">
 
-<img src="https://github-readme-activity-graph.vercel.app/graph?username=shaikhsameer18&bg_color=ffffff00&color=7c8cf0&title_color=7c8cf0&line=667eea&point=764ba2&area_color=667eea&hide_border=true&area=true&custom_title=Last%2031%20days" width="100%" alt="Contribution graph for the last 31 days">
+<img src="https://github-readme-activity-graph.vercel.app/graph?username=shaikhsameer18&bg_color=ffffff00&color=2a9d84&title_color=2a9d84&line=2a9d84&point=d9a441&area_color=2a9d84&hide_border=true&area=true&custom_title=Last%2031%20days" width="100%" alt="Contribution graph for the last 31 days">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/github-snake-dark.svg"><img alt="A snake eating my GitHub contributions" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/github-snake.svg" width="100%"></picture>
 
