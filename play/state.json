@@ -3,8 +3,8 @@
   "",
   "",
   "",
-  "",
-  "",
+  "r",
+  "b",
   "",
   ""
  ],
@@ -14,7 +14,14 @@
   "firewall": 0,
   "draws": 0
  },
- "players": {},
- "last": [],
+ "players": {
+  "shaikhsameer18": 0
+ },
+ "last": [
+  [
+   "shaikhsameer18",
+   4
+  ]
+ ],
  "wall": []
 }
