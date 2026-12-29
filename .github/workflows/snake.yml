@@ -5,7 +5,7 @@ on:
     - cron: "17 0 * * *"
   workflow_dispatch:
   push:
-    branches: [main, "redesign/original-improved"]
+    branches: [main]
 
 permissions:
   contents: write
@@ -27,7 +27,7 @@ jobs:
       - name: Publish it
         uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
         with:
-          target_branch: ${{ github.ref == 'refs/heads/main' && 'output' || 'output-preview' }}
+          target_branch: output
           build_dir: dist
           jekyll: false
         env:
