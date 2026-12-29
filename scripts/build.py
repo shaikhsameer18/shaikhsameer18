@@ -9,7 +9,7 @@ def hero(t, m):
     """The name in two tones. Every few seconds the colour quietly takes one letter more, or one less."""
     s = SVG(*((400, 520) if m else (860, 360)), t, "Sameer. I break things safely, then build them better.")
     rosette(s, *((200, 372, 142) if m else (704, 180, 154)))
-    size = 118 if m else 144
+    size = 115 if m else 144
     x, y = (0, 96) if m else (0, 168)
     for i, ch in enumerate("Sameer"):
         end = s.text(x, y, ch, size, "ink", "b") if i else x + s.width(ch, size, "b")
@@ -52,7 +52,7 @@ def tools(t, m):
 def bye(t, m):
     s = SVG(*((400, 200) if m else (860, 210)), t, "Say hello. I read every email.")
     s.add(f'<clipPath id="f"><rect width="{s.w}" height="{s.h}"/></clipPath><g clip-path="url(#f)">')
-    rosette(s, *((330, 190, 120) if m else (700, 190, 168)), "sage", "gold")
+    rosette(s, *((342, 204, 88) if m else (700, 190, 168)), "sage", "gold")
     s.add("</g>")
     s.duo(0, 92 if m else 104, "Say [hel]lo.", 62 if m else 84, "sage")
     s.text(2 if m else 4, 134 if m else 156, "I read every email.", 27 if m else 32, "dim")
