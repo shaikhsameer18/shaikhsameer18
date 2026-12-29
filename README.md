@@ -26,7 +26,8 @@
 
 **This page is a program, and you can use it.** [Beat my firewall](#play), [survive an incident](#night) or [sign the wall](#wall).
 
-<h2 id="play"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-play-dark.svg"><img alt="Beat my firewall" src="assets/h-play-light.svg" height="58"></picture></h2>
+<a name="play"></a>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-play-dark.svg"><img alt="Beat my firewall" src="assets/h-play-light.svg" height="58"></picture></h2>
 
 Connect four in a row before the firewall does. You need a GitHub account. Pick a column, then press the green button.
 
@@ -49,7 +50,8 @@ Connect four in a row before the firewall does. You need a GitHub account. Pick 
 
 <!-- game:end -->
 
-<h2 id="night"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-night-dark.svg"><img alt="Survive the night shift" src="assets/h-night-light.svg" height="58"></picture></h2>
+<a name="night"></a>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-night-dark.svg"><img alt="Survive the night shift" src="assets/h-night-light.svg" height="58"></picture></h2>
 
 No login needed. Open the choice you would make.
 
@@ -125,7 +127,8 @@ No login needed. Open the choice you would make.
 
 </details>
 
-<h2 id="wall"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-wall-dark.svg"><img alt="The visitor wall" src="assets/h-wall-light.svg" height="58"></picture></h2>
+<a name="wall"></a>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-wall-dark.svg"><img alt="The visitor wall" src="assets/h-wall-light.svg" height="58"></picture></h2>
 
 <!-- wall:start -->
 **Leave a stamp:** [👋 Wave](https://github.com/shaikhsameer18/shaikhsameer18/issues/new?title=sign%3A+wave&body=Press+the+green+button+to+send+this.+The+page+updates+in+under+a+minute.) &nbsp; [☕ Coffee](https://github.com/shaikhsameer18/shaikhsameer18/issues/new?title=sign%3A+coffee&body=Press+the+green+button+to+send+this.+The+page+updates+in+under+a+minute.) &nbsp; [🛡️ Shield](https://github.com/shaikhsameer18/shaikhsameer18/issues/new?title=sign%3A+shield&body=Press+the+green+button+to+send+this.+The+page+updates+in+under+a+minute.) &nbsp; [🚀 Rocket](https://github.com/shaikhsameer18/shaikhsameer18/issues/new?title=sign%3A+rocket&body=Press+the+green+button+to+send+this.+The+page+updates+in+under+a+minute.)
@@ -134,7 +137,8 @@ Nobody has signed yet. **You could be the first.**
 
 <!-- wall:end -->
 
-<h2 id="made"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-made-dark.svg"><img alt="Things I made" src="assets/h-made-light.svg" height="58"></picture></h2>
+<a name="made"></a>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-made-dark.svg"><img alt="Things I made" src="assets/h-made-light.svg" height="58"></picture></h2>
 
 <a href="https://github.com/shaikhsameer18/shaikhsameer18/tree/main/grc-lab"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-shaikhsameer18-dark.svg"><img alt="GRC Lab: security audit kits you can fork and reuse" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-shaikhsameer18-light.svg" width="415"></picture></a>
 <a href="https://github.com/shaikhsameer18/CodeCollab"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-codecollab-dark.svg"><img alt="CodeCollab: code, run and sketch together in one shared room" src="https://raw.githubusercontent.com/shaikhsameer18/shaikhsameer18/output/repo-codecollab-light.svg" width="415"></picture></a>
@@ -143,7 +147,8 @@ Nobody has signed yet. **You could be the first.**
 
 **Try now:** [open a CodeCollab room](https://codecollabfinal.vercel.app/) · [start an ImposterGame](https://imposterhunt.vercel.app/)
 
-<h2 id="tools"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-tools-dark.svg"><img alt="My daily tools" src="assets/h-tools-light.svg" height="58"></picture></h2>
+<a name="tools"></a>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-tools-dark.svg"><img alt="My daily tools" src="assets/h-tools-light.svg" height="58"></picture></h2>
 
 <p>
 <picture>
@@ -154,7 +159,8 @@ Nobody has signed yet. **You could be the first.**
 </picture>
 </p>
 
-<h2 id="year"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-year-dark.svg"><img alt="A year in blocks" src="assets/h-year-light.svg" height="58"></picture></h2>
+<a name="year"></a>
+<h2><picture><source media="(prefers-color-scheme: dark)" srcset="assets/h-year-dark.svg"><img alt="A year in blocks" src="assets/h-year-light.svg" height="58"></picture></h2>
 
 <p>
 <picture>
