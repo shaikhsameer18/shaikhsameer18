@@ -10,7 +10,6 @@
 <a href="https://dollarsportfolio.vercel.app/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg"><img alt="Portfolio" src="assets/btn-portfolio-light.svg"></picture></a>
 <a href="https://www.linkedin.com/in/sameerahmed08/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg"><img alt="LinkedIn" src="assets/btn-linkedin-light.svg"></picture></a>
 <a href="mailto:sameer.shaikh0425@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg"><img alt="Email" src="assets/btn-email-light.svg"></picture></a>
-<a href="https://www.credly.com/users/sameer-ahmed-shaikh.d94ed21b"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-credly-dark.svg"><img alt="Credly" src="assets/btn-credly-light.svg"></picture></a>
 
 I'm a **Cybersecurity GRC Analyst** in Mumbai and an **ISO/IEC 27001:2022 Lead Auditor**. I help regulated companies meet **SEBI CSCRF** and India's **DPDP Act**: finding the gaps, testing the controls and preparing the evidence auditors ask for.
 
@@ -60,7 +59,7 @@ Built at Zoffec Infotech. The code is private.
 ## Credentials
 
 - **ISO/IEC 27001:2022 Lead Auditor**
-- **Sophos Firewall Certified Engineer** ([Credly](https://www.credly.com/users/sameer-ahmed-shaikh.d94ed21b))
+- **Sophos Firewall Certified Engineer**
 - **B.E. Information Technology**, M.H. Saboo Siddik College of Engineering, Mumbai, 2021 to 2025, CGPA **9.06/10**
 
 **Writing:** [Website Security Isn't Optional: How to Actually Secure Yours](https://www.geekytechh.in/insights/website-security-is-not-optional)
@@ -85,6 +84,6 @@ Built at Zoffec Infotech. The code is private.
 
 ---
 
-[TryHackMe](https://tryhackme.com/p/sameer.shaikh0425) · [LeetCode](https://www.leetcode.com/shaikhsameer15) · [HackerRank](https://www.hackerrank.com/shaikhsameer18) · [GeekyTechh](https://www.geekytechh.in/) · [Linktree](https://linktr.ee/shaikhsameer18)
+[TryHackMe](https://tryhackme.com/p/sameer.shaikh0425) · [LeetCode](https://www.leetcode.com/shaikhsameer15) · [HackerRank](https://www.hackerrank.com/shaikhsameer18) · [GeekyTechh](https://www.geekytechh.in/)
 
 <img alt="Profile views" src="https://komarev.com/ghpvc/?username=shaikhsameer18&label=Profile%20views&color=00719f&style=flat-square">

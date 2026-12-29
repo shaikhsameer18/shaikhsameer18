@@ -38,7 +38,7 @@ PROJECTS = [
 ]
 
 BUTTONS = [("portfolio", "Portfolio", True), ("linkedin", "LinkedIn", False),
-           ("email", "Email", False), ("credly", "Credly", False)]
+           ("email", "Email", False)]
 
 
 def grid(s, step=24, top=35):
